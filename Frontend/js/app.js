@@ -102,10 +102,10 @@ forgotButton.addEventListener("click", () => {
 function getSafeNextPage(user) {
   // New users must complete onboarding first.
   if (!user || !user.profileCompleted) {
-    return "/Frontend/pages/onboarding.html";
+    return "/pages/onboarding.html";
   }
 
-  return "/Frontend/pages/dashboard.html";
+  return "/pages/dashboard.html";
 }
 
 
