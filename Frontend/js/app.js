@@ -110,7 +110,7 @@ function getSafeNextPage(user) {
 
 
 async function sendAuthRequest(endpoint, payload) {
-  const response = await fetch(`${API_BASE}/auth/${endpoint}`, {
+  const response = await fetch(`${API_URL}/auth/${endpoint}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
