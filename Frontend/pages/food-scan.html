@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Scan | FITMIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/food-scan.css">
+  <script defer src="../js/foodscore.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="FITMIT home"><span class="brand-mark">ƒ</span><span>FITMIT</span></a>
+    <div class="top-actions">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="top-label">Food Intelligence</span>
+      <a class="profile-link" href="profile.html" aria-label="Profile">●</a>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <p class="side-caption">WORKSPACE</p>
+      <a class="side-link" href="dashboard.html"><span class="side-icon">⌂</span>Dashboard</a>
+      <a class="side-link" href="nutrition-tracker.html"><span class="side-icon">♧</span>Nutrition</a>
+      <a class="side-link" href="exercises.html"><span class="side-icon">↔</span>Exercises</a>
+      <a class="side-link active" href="food-scan.html"><span class="side-icon">▥</span>Food Scan</a>
+      <a class="side-link" href="health-shop.html"><span class="side-icon">♧</span>Health Shop</a>
+      <a class="side-link" href="profile.html"><span class="side-icon">♙</span>Profile</a>
+      <div class="sidebar-note">
+        <span class="note-glow"></span>
+        <strong>Make informed choices.</strong>
+        <p>Check the label. Understand what you eat.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div class="heading-icon">▥</div>
+        <div>
+          <p class="eyebrow">PRODUCT NUTRITION</p>
+          <h1>Food Scan</h1>
+          <p class="heading-subtitle">Discover what's inside your food and understand its nutrition at a glance.</p>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Barcode lookup">
+        <div class="barcode-symbol" aria-hidden="true">▥</div>
+        <label class="sr-only" for="barcodeInput">Product barcode number</label>
+        <input id="barcodeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="14"
+          placeholder="Enter barcode number (e.g. 8901234567890)">
+        <button id="scanButton" type="button"><span class="button-search">⌕</span><span>Get Product Info</span></button>
+      </section>
+      <p class="search-hint">Enter the barcode printed on the product packaging.</p>
+
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite" hidden></div>
+
+      <section id="emptyState" class="empty-state">
+        <div class="empty-graphic">
+          <span class="scan-corner corner-a"></span><span class="scan-corner corner-b"></span>
+          <span class="scan-lines">▥</span>
+          <span class="scan-corner corner-c"></span><span class="scan-corner corner-d"></span>
+        </div>
+        <h2>Your next food choice, better informed.</h2>
+        <p>Enter a barcode to see the product image, nutrition facts, ingredients, allergens and FITMIT star score.</p>
+      </section>
+
+      <section id="resultCard" class="result-card" hidden aria-live="polite">
+        <div class="product-overview">
+          <div class="product-image-wrap">
+            <img id="productImage" alt="Product packaging" hidden>
+            <div id="imageFallback" class="image-fallback"><span>▧</span><small>Product image<br>unavailable</small></div>
+          </div>
+          <div class="product-main">
+            <p class="eyebrow">PRODUCT REPORT</p>
+            <h2 id="productName">Product name</h2>
+            <p id="productMeta" class="product-meta"></p>
+            <div class="score-row">
+              <div>
+                <div id="starRating" class="stars" aria-label="FITMIT star rating">☆☆☆☆☆</div>
+                <p class="score-label">FITMIT FOOD SCORE</p>
+                <div class="score-number"><span id="scoreValue">—</span><small>/100</small></div>
+              </div>
+              <div id="scoreBadge" class="score-badge">Awaiting score</div>
+            </div>
+            <p id="scoreSummary" class="score-summary"></p>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-title-row">
+          <div class="section-title"><span class="section-title-icon">◉</span><h3>Nutrition Facts</h3></div>
+          <span id="nutritionBasis" class="basis-label">Per 100 g</span>
+        </div>
+        <div id="nutritionGrid" class="nutrition-grid"></div>
+
+        <div class="detail-sections">
+          <section class="detail-block">
+            <div class="detail-heading"><span class="detail-icon">✣</span><h3>Ingredients</h3></div>
+            <p id="ingredientsText" class="detail-copy"></p>
+          </section>
+          <section class="detail-block">
+            <div class="detail-heading"><span class="detail-icon warning">!</span><h3>Allergens</h3></div>
+            <p id="allergensText" class="detail-copy"></p>
+          </section>
+          <section class="detail-block">
+            <div class="detail-heading"><span class="detail-icon">ⓘ</span><h3>Product Details</h3></div>
+            <div id="productDetails" class="detail-copy"></div>
+          </section>
+        </div>
+
+        <div class="info-note"><span class="info-symbol">ⓘ</span><p>Nutrition values are based on available product information. Some values may be unavailable or differ by product variant. The FITMIT score is a general comparison aid, not medical advice.</p></div>
+      </section>
+
+      <footer class="page-footer"><span>FITMIT</span><span>Understand your food. Own your choices.</span></footer>
+    </main>
+  </div>
+
+<nav class="fitmit-mobile-nav" aria-label="Main navigation"><a href="dashboard.html"><span>⌂</span>Home</a><a href="health-overview.html"><span>♡</span>Health</a><a href="food-scan.html"><span>▦</span>Scan Food</a><a href="exercises.html"><span>↗</span>Exercise</a><a href="profile.html"><span>◎</span>Profile</a></nav>
+<style>.fitmit-mobile-nav{display:none}@media(max-width:760px){.fitmit-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:100;left:0;right:0;bottom:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(13,21,24,.97);backdrop-filter:blur(16px);border-top:1px solid #2b332c}.fitmit-mobile-nav a{display:grid;justify-items:center;gap:4px;color:#929a91;text-decoration:none;font:9px "DM Sans",sans-serif;padding:4px 1px}.fitmit-mobile-nav a span{font-size:19px}.fitmit-mobile-nav a:focus,.fitmit-mobile-nav a:hover{color:#30e8c0}body{padding-bottom:0}}</style>
+</body>
+</html>

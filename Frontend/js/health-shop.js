@@ -1,0 +1,38 @@
+(() => {
+  "use strict";
+  const API = "http://localhost:3000/api";
+  const products = [
+    {id:"whey-protein",name:"Whey Protein",category:"PROTEIN",price:1899,tag:"Training essential",desc:"A convenient protein supplement for your post-workout routine.",image:"../assets/products/whey-protein.png"},
+    {id:"peanut-butter",name:"Peanut Butter",category:"EVERYDAY FUEL",price:349,tag:"Pantry pick",desc:"A versatile spread for toast, oats and homemade shakes.",image:"../assets/products/peanut-butter.png"},
+    {id:"creatine",name:"Creatine Monohydrate",category:"PERFORMANCE",price:699,tag:"Popular pick",desc:"A simple creatine option for a consistent training routine.",image:"../assets/products/creatine.png"},
+    {id:"mass-gainer",name:"Mass Gainer",category:"CALORIE SUPPORT",price:1499,tag:"Goal support",desc:"A calorie-dense supplement option for people building a meal plan.",image:"../assets/products/mass-gainer.png"},
+    {id:"rolled-oats",name:"Rolled Oats",category:"BREAKFAST",price:199,tag:"Daily staple",desc:"An easy breakfast base for oats bowls, porridge and smoothies.",image:"../assets/products/rolled-oats.png"},
+    {id:"mixed-seeds",name:"Mixed Seeds",category:"NUTRITION",price:249,tag:"Small daily add-on",desc:"A crunchy topping for yoghurt, salads and breakfast bowls.",image:"../assets/products/mixed-seeds.png"}
+  ];
+  const $ = id => document.getElementById(id);
+  const cart = new Map();
+  const rupees = n => `₹${Number(n).toLocaleString("en-IN")}`;
+  function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+  function esc(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function renderProducts(){
+    $("productGrid").innerHTML=products.map(p=>`<article class="product-card"><div class="product-image"><span class="product-tag">${esc(p.tag)}</span><img src="${esc(p.image)}" alt="${esc(p.name)} product image" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="image-placeholder" hidden><span>◇</span><strong>${esc(p.name)}</strong><small>Add product image in Frontend/assets/products/</small></div></div><div class="product-body"><p class="product-category">${esc(p.category)}</p><h3>${esc(p.name)}</h3><p class="product-desc">${esc(p.desc)}</p><div class="product-buy-row"><strong class="price">${rupees(p.price)}</strong><button class="add-button" data-add="${esc(p.id)}" type="button">Add to cart +</button></div></div></article>`).join("");
+  }
+  function count(){let n=0;for(const item of cart.values())n+=item.qty;return n}
+  function total(){let n=0;for(const item of cart.values())n+=item.product.price*item.qty;return n}
+  function updateCart(){ $("cartCount").textContent=count();$("cartTotal").textContent=rupees(total());const entries=[...cart.values()];$("cartItems").innerHTML=entries.length?entries.map(({product,qty})=>`<div class="cart-row"><div><strong>${esc(product.name)}</strong><small>${rupees(product.price)} each · ${rupees(product.price*qty)}</small></div><div class="qty-controls"><button type="button" data-qty="${product.id}" data-delta="-1" aria-label="Remove one">−</button><span>${qty}</span><button type="button" data-qty="${product.id}" data-delta="1" aria-label="Add one">+</button></div></div>`).join(""):'<p class="small-note">Your cart is empty. Add an essential to get started.</p>';$("checkoutButton").disabled=!entries.length;$("checkoutButton").style.opacity=entries.length?"1":".5"; }
+  function open(id){$(id).hidden=false;document.body.style.overflow="hidden"}
+  function close(id){$(id).hidden=true;if($("cartModal").hidden&&$("checkoutModal").hidden)document.body.style.overflow=""}
+  document.addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add){const p=products.find(x=>x.id===add.dataset.add);if(!p)return;const item=cart.get(p.id)||{product:p,qty:0};item.qty++;cart.set(p.id,item);updateCart();toast(`${p.name} added to cart`);return}const q=e.target.closest("[data-qty]");if(q){const item=cart.get(q.dataset.qty);if(!item)return;item.qty+=Number(q.dataset.delta);if(item.qty<=0)cart.delete(q.dataset.qty);updateCart();return}const c=e.target.closest("[data-close]");if(c)close(c.dataset.close)});
+  $("openCart").addEventListener("click",()=>{updateCart();open("cartModal")});
+  $("checkoutButton").addEventListener("click",async()=>{if(!cart.size)return;close("cartModal");await prefillProfile();open("checkoutModal")});
+  async function prefillProfile(){try{const r=await fetch(`${API}/profile`,{credentials:"include"});if(r.status===401)return;if(!r.ok)return;const d=await r.json();const u=d.user||{};if(u.name&&!$("customerName").value)$("customerName").value=u.name}catch(_){}}
+  document.querySelectorAll('input[name="paymentMethod"]').forEach(r=>r.addEventListener("change",()=>{const upi=document.querySelector('input[name="paymentMethod"]:checked').value==="upi";$("upiPanel").hidden=!upi;$("upiReference").required=upi;$("placeOrderButton").textContent=upi?"Submit UPI reference & order ↗":"Place cash-on-delivery order ↗"}));
+  function message(text,error=false){const el=$("checkoutMessage");el.textContent=text;el.hidden=false;el.classList.toggle("error",error)}
+  $("checkoutForm").addEventListener("submit",async e=>{e.preventDefault();if(!cart.size){message("Your cart is empty.",true);return}const phone=$("phone").value.replace(/[\s()+-]/g,"");const pincode=$("pincode").value.trim();if(!/^\d{10,15}$/.test(phone)){message("Enter a valid phone number.",true);return}if(!/^\d{6}$/.test(pincode)){message("Enter a valid 6-digit PIN code.",true);return}const method=document.querySelector('input[name="paymentMethod"]:checked').value;const ref=$("upiReference").value.trim();if(method==="upi"&&ref.length<6){message("Enter the UPI transaction reference. Payment will be marked as pending manual verification.",true);return}
+    const payload={items:[...cart.values()].map(({product,qty})=>({productId:product.id,quantity:qty})),customerName:$("customerName").value.trim(),phone,address:$("address").value.trim(),city:$("city").value.trim(),pincode,paymentMethod:method,upiReference:method==="upi"?ref:""};
+    const btn=$("placeOrderButton");btn.disabled=true;btn.textContent="Saving order…";try{const r=await fetch(`${API}/orders`,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify(payload)});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.message|| (r.status===401?"Please sign in before placing an order.":"Unable to save your order."));cart.clear();updateCart();$("checkoutForm").reset();$("upiPanel").hidden=true;$("upiReference").required=false;close("checkoutModal");toast(`Order ${data.order?.orderNumber||"placed"} saved successfully`);alert(`FITMIT order saved.\nOrder ID: ${data.order?.orderNumber||"See your order record"}\nPayment: ${method==="cod"?"Cash on delivery":"UPI pending manual verification"}\nNo online payment was processed.`)}catch(err){message(err.message||"Could not connect to the FITMIT server.",true)}finally{btn.disabled=false;btn.textContent="Place demo order ↗"}
+  });
+  for(const id of ["cartModal","checkoutModal"])$(id).addEventListener("click",e=>{if(e.target===$(id))close(id)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){close("cartModal");close("checkoutModal")}});
+  renderProducts();updateCart();
+})();

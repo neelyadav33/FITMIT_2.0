@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FITMIT | Dashboard</title>
+  <meta name="theme-color" content="#0b1114">
+
+  <link rel="stylesheet" href="/Frontend/css/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+   :root {
+      --bg: #101410;
+  --panel: #151a16;
+  --surface: #1b211c;
+  --accent: #30e8c0;
+  --accent-hover: #58f5d2;
+  --text: #f3f5ef;
+  --muted: #929a91;
+  --border: #2b332c;
+  --danger: #ff7777;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+      
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      min-height: 100vh;
+    }
+
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #0d1518;
+      border-right: 1px solid var(--border);
+      padding: 28px 17px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 10px;
+      margin-bottom: 44px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #071315;
+      font-family: Syne, sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-family: Syne, sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .brand-name span { color: var(--accent); }
+
+    .nav-label {
+      padding: 0 12px;
+      margin: 0 0 12px;
+      color: #728589;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .nav-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      font-size: 13px;
+      transition: .2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+      background: rgba(48,232,232,.08);
+      border-color: rgba(48,232,232,.13);
+    }
+
+    .nav-link.active { color: var(--accent); }
+
+    .nav-icon {
+      width: 22px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 9px;
+      border-top: 1px solid var(--border);
+      margin-top: 15px;
+    }
+
+    .avatar {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #243638;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .profile-mini-info { min-width: 0; flex: 1; }
+
+    .profile-mini-info strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .profile-mini-info small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    main {
+      min-width: 0;
+      padding: 30px clamp(18px, 4vw, 52px) 50px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 37px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1, h2, h3 {
+      font-family: Syne, sans-serif;
+      letter-spacing: -.6px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 3vw, 36px);
+      margin-bottom: 8px;
+    }
+
+    .subheading {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--panel);
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .icon-button:hover { border-color: var(--accent); }
+
+    .primary-button {
+      border: 0;
+      background: var(--accent);
+      color: #061718;
+      border-radius: 12px;
+      padding: 12px 17px;
+      font-weight: 700;
+      font-size: 12px;
+      transition: .2s ease;
+    }
+
+    .primary-button:hover { transform: translateY(-2px); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, .8fr);
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .hero-card {
+      min-height: 220px;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid var(--border);
+      border-radius: 23px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 90% 15%, rgba(48,232,232,.15), transparent 45%),
+        linear-gradient(135deg, #172529, #10191c);
+    }
+
+    .hero-card h2 {
+      max-width: 390px;
+      font-size: clamp(23px, 3vw, 34px);
+      line-height: 1.23;
+      margin: 13px 0;
+    }
+
+    .hero-card p {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .hero-card .primary-button { display: inline-block; }
+
+    .hero-decoration {
+      position: absolute;
+      right: -25px;
+      bottom: -60px;
+      width: 190px;
+      height: 190px;
+      border: 1px solid rgba(48,232,232,.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-decoration::before,
+    .hero-decoration::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(48,232,232,.2);
+      border-radius: 50%;
+      inset: 22px;
+    }
+
+    .hero-decoration::after { inset: 46px; }
+
+    .goal-card {
+      background: var(--accent);
+      color: #071719;
+      padding: 25px;
+      border-radius: 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .goal-card .eyebrow { color: #17666a; }
+
+    .goal-card h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 9px;
+    }
+
+    .goal-card p {
+      font-size: 12px;
+      line-height: 1.7;
+      opacity: .75;
+      margin-bottom: 20px;
+    }
+
+    .goal-link {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 31px 0 16px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .section-heading p {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .text-link {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      min-width: 0;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(48,232,232,.09);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 17px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .stat-value {
+      font-family: Syne, sans-serif;
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-value small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+      margin: 8px 0 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 21px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      transition: .2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(48,232,232,.4);
+      background: var(--panel-light);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(48,232,232,.09);
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .feature-arrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: auto;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 15px;
+      margin-top: 26px;
+    }
+
+    .info-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      padding: 23px;
+    }
+
+    .info-panel h2 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .info-panel > p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .check-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(48,232,232,.1);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .check-row strong {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .check-row small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .profile-button {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .profile-button:hover { border-color: var(--accent); }
+
+    .status-message {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin: 12px 0 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 25px;
+      transform: translate(-50%, 20px);
+      background: #203034;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+      z-index: 50;
+      max-width: calc(100% - 30px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .mobile-nav { display: none; }
+
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .app { display: block; }
+      .sidebar { display: none; }
+      main { padding: 22px 16px 100px; }
+      .topbar { margin-bottom: 25px; }
+      .top-actions .primary-button { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { min-height: 220px; }
+      .goal-card { min-height: 175px; }
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 15px 13px; }
+      .stat-top { margin-bottom: 17px; }
+      .stat-value { font-size: 25px; }
+      .feature-grid { gap: 10px; }
+      .feature-card { padding: 16px; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .section-heading { margin-top: 27px; }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        z-index: 20;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+        background: rgba(13,21,24,.96);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-nav a,
+      .mobile-nav button {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        display: grid;
+        justify-items: center;
+        gap: 5px;
+        font-size: 9px;
+        padding: 6px 2px;
+      }
+
+      .mobile-nav .nav-icon { font-size: 18px; }
+      .mobile-nav .active { color: var(--accent); }
+    }
+
+    @media (max-width: 370px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .top-actions { gap: 5px; }
+      .icon-button { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <a class="brand" href="/Frontend/pages/dashboard.html">
+        <div class="brand-mark">F</div>
+        <div class="brand-name">FIT<span>MIT</span></div>
+      </a>
+
+      <p class="nav-label">Workspace</p>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="/Frontend/pages/dashboard.html">
+          <span class="nav-icon">⌂</span> Dashboard
+        </a>
+        <a class="nav-link" href="/Frontend/pages/health-overview.html">
+          <span class="nav-icon">♡</span> Health overview
+        </a>
+        <a class="nav-link" href="/Frontend/pages/nutrition-tracker.html">
+          <span class="nav-icon">◉</span> Nutrition Tracker
+        </a>
+        <a class="nav-link" href="/Frontend/pages/exercises.html">
+          <span class="nav-icon">↗</span> Exercises
+        </a>
+        <a class="nav-link" href="/Frontend/pages/food-scan.html">
+          <span class="nav-icon">▦</span> Food Scan
+        </a>
+        <a class="nav-link" href="/Frontend/pages/health-shop.html">
+          <span class="nav-icon">◇</span> Health Shop
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p class="nav-label">Account</p>
+        <a class="nav-link" href="/Frontend/pages/profile.html">
+          <span class="nav-icon">◎</span> Profile & Settings
+        </a>
+
+        
+<a class="nav-link" href="/Frontend/pages/about.html">
+  <span class="nav-icon">♡</span> About FITMIT
+</a>
+
+
+        <div class="profile-mini">
+          <div class="avatar" id="sidebarAvatar">F</div>
+          <div class="profile-mini-info">
+            <strong id="sidebarName">Loading profile...</strong>
+            <small id="sidebarEmail">Your FITMIT account</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Your personal fitness space</div>
+          <h1>Welcome back, <span id="welcomeName">there</span><span style="color:var(--accent)">.</span></h1>
+          <p class="subheading">Small steps. Consistent effort. Better you.</p>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button" id="refreshButton" aria-label="Refresh profile" title="Refresh profile">↻</button>
+          <button class="primary-button" id="profileTopButton">My Profile ↗</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">Your journey starts here</div>
+          <h2>Build habits that build <span style="color:var(--accent)">you.</span></h2>
+          <p>Your health, nutrition and training tools come together in one place. Stay consistent and work towards your personal goals.</p>
+          <a class="primary-button" href="/Frontend/pages/exercises.html">Explore your fitness tools ↗</a>
+          <div class="hero-decoration" aria-hidden="true"></div>
+        </div>
+
+        <div class="goal-card">
+          <div>
+            <div class="eyebrow">Your next step</div>
+            <h2 id="goalTitle">Make your profile yours.</h2>
+            <p id="goalDescription">Your personal health summary will appear here once your profile information is available.</p>
+          </div>
+          <a class="goal-link" href="/Frontend/pages/profile.html" data-feature="Profile and Settings">View profile details ↗</a>
+        </div>
+      </section>
+
+      <section id="health">
+        <div class="section-heading">
+          <div>
+            <h2>Your health snapshot</h2>
+            <p>Based on the information saved in your account.</p>
+          </div>
+          <a href="/Frontend/pages/profile.html" class="text-link" data-feature="Profile and Settings">View profile ↗</a>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon">⚖</div>
+            </div>
+            <div class="stat-label">Current weight</div>
+            <div class="stat-value" id="weightValue">— <small>kg</small></div>
+            <p class="stat-note">Your saved body weight</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon">↕</div>
+            </div>
+            <div class="stat-label">Height</div>
+            <div class="stat-value" id="heightValue">— <small>cm</small></div>
+            <p class="stat-note">Your saved height</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon">♡</div>
+            </div>
+            <div class="stat-label">BMI</div>
+            <div class="stat-value" id="bmiValue">—</div>
+            <p class="stat-note" id="bmiNote">Calculated when height and weight are available</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon">◎</div>
+            </div>
+            <div class="stat-label">Fitness goal</div>
+            <div class="stat-value" id="goalValue" style="font-size:19px">—</div>
+            <p class="stat-note">Your selected goal</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <div>
+            <h2>Your fitness tools</h2>
+            <p>Everything you need, organised in one place.</p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <a class="feature-card" href="/Frontend/pages/nutrition-tracker.html">
+            <div class="feature-icon">🥗</div>
+            <h3>Nutrition Tracker</h3>
+            <p>Keep track of your food and daily nutrition.</p>
+            <span class="feature-arrow">Explore nutrition ↗</span>
+          </a>
+
+          <a class="feature-card" href="/Frontend/pages/profile.html">
+            <div class="feature-icon">◎</div>
+            <h3>Profile & Settings</h3>
+            <p>Review and update your personal information.</p>
+            <span class="feature-arrow">Manage profile ↗</span>
+          </a>
+
+          <a class="feature-card" href="/Frontend/pages/exercises.html">
+            <div class="feature-icon">🏋</div>
+            <h3>Exercises</h3>
+            <p>Explore exercises and create a training routine.</p>
+            <span class="feature-arrow">Explore workouts ↗</span>
+          </a>
+
+          <a class="feature-card" href="/Frontend/pages/food-scan.html">
+            <div class="feature-icon">▦</div>
+            <h3>Food Scan</h3>
+            <p>Check food information using a product barcode.</p>
+            <span class="feature-arrow">Check a product ↗</span>
+          </a>
+
+          <a class="feature-card" href="/Frontend/pages/health-shop.html">
+            <div class="feature-icon">🛍</div>
+            <h3>Health Shop</h3>
+            <p>Browse fitness and nutrition products.</p>
+            <span class="feature-arrow">Explore the shop ↗</span>
+          </a>
+
+          <a class="feature-card" href="/Frontend/pages/about.html">
+            <div class="feature-icon">🤍</div>
+            <h3>About Us</h3>
+            <p>Your insight, our inspiration</p>
+            <span class="feature-arrow">View about us ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="info-panel">
+          <h2>Your FITMIT checklist</h2>
+          <p>Use these steps to get your personal dashboard ready.</p>
+
+          <div class="check-row">
+            <div class="check-dot">✓</div>
+            <div>
+              <strong>Account connected</strong>
+              <small id="accountStatus">Checking your login...</small>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <div class="check-dot" id="profileCheckIcon">○</div>
+            <div>
+              <strong>Personal profile</strong>
+              <small id="profileStatus">Checking saved profile information...</small>
+            </div>
+          </div>
+
+          <button class="profile-button" id="completeProfileButton">View profile and settings ↗</button>
+        </div>
+
+        <div class="info-panel">
+          <h2>Your account</h2>
+          <p>Your dashboard uses your signed-in account. Your health details are displayed only when they are available in your saved profile.</p>
+
+          <div class="check-row">
+            <div class="check-dot">◎</div>
+            <div style="min-width:0">
+              <strong id="accountName">Loading...</strong>
+              <small id="accountEmail" style="overflow-wrap:anywhere">Loading account details...</small>
+            </div>
+          </div>
+
+          <p class="status-message" id="pageMessage" role="status">Connecting to FITMIT...</p>
+          <button class="profile-button" id="logoutButton">Sign out</button>
+        </div>
+      </section>
+
+      <footer style="padding:30px 0 0;color:var(--muted);font-size:10px;text-align:center">
+        FITMIT · Your journey, your pace.
+      </footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Main navigation">
+    <a class="active" href="/Frontend/pages/dashboard.html"><span class="nav-icon">⌂</span>Home</a>
+    <a href="/Frontend/pages/health-overview.html"><span class="nav-icon">♡</span>Health</a>
+    <a href="/Frontend/pages/food-scan.html"><span class="nav-icon">▦</span>Scan Food</a>
+    <a href="/Frontend/pages/exercises.html"><span class="nav-icon">↗</span>Exercise</a>
+    <a href="/Frontend/pages/profile.html"><span class="nav-icon">◎</span>Profile</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (() => {
+      const API_BASE = "http://localhost:3000/api";
+      const LOGIN_URL = "/Frontend/index.html";
+      const ONBOARDING_URL = "/Frontend/pages/onboarding.html";
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function firstValue(object, keys) {
+        for (const key of keys) {
+          const value = object && object[key];
+          if (value !== undefined && value !== null && value !== "") {
+            return value;
+          }
+        }
+        return null;
+      }
+
+      function displayNumber(value, decimals = 1) {
+        const number = Number(value);
+        return Number.isFinite(number) && number > 0
+          ? String(Number(number.toFixed(decimals)))
+          : null;
+      }
+
+      function setText(id, value) {
+        $(id).textContent = value;
+      }
+
+      function formatGoal(value) {
+        if (!value) return "Not set";
+
+        const labels = {
+          "weight-loss": "Weight loss",
+          "weight_loss": "Weight loss",
+          "lose-weight": "Weight loss",
+          "weight-gain": "Weight gain",
+          "weight_gain": "Weight gain",
+          "muscle-gain": "Muscle gain",
+          "muscle_gain": "Muscle gain",
+          "build-muscle": "Build muscle",
+          "maintain-weight": "Maintain weight",
+          "maintenance": "Maintain weight",
+          "general-fitness": "General fitness"
+        };
+
+        const key = String(value).trim().toLowerCase();
+        return labels[key] || String(value)
+          .replace(/[-_]/g, " ")
+          .replace(/\b\w/g, letter => letter.toUpperCase());
+      }
+
+      function getInitials(name) {
+        return String(name || "F")
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map(part => part[0] || "")
+          .join("")
+          .toUpperCase();
+      }
+
+      function calculateBMI(weight, heightCm) {
+        const w = Number(weight);
+        const h = Number(heightCm) / 100;
+
+        if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
+          return null;
+        }
+
+        return w / (h * h);
+      }
+
+      function bmiCategory(bmi) {
+        if (bmi < 18.5) return "Below the standard adult range";
+        if (bmi < 25) return "Within the standard adult range";
+        if (bmi < 30) return "Above the standard adult range";
+        return "High adult BMI range";
+      }
+
+      function getProfileCompleted(user, profile) {
+        if (typeof user?.profileCompleted === "boolean") {
+          return user.profileCompleted;
+        }
+        if (typeof profile?.profileCompleted === "boolean") {
+          return profile.profileCompleted;
+        }
+        return null;
+      }
+
+      function showHealthData(user, profile) {
+        // Profile data may be stored directly on the user or in a nested profile.
+        // We'll only show fields that actually exist in the API response.
+        const data = { ...user, ...(profile || {}) };
+
+        const name = firstValue(data, [
+          "name", "fullName", "full_name", "username"
+        ]) || "there";
+
+        const email = firstValue(data, ["email"]) || "Signed-in account";
+
+        const weight = firstValue(data, [
+          "weight", "weightKg", "weight_kg"
+        ]);
+
+        const height = firstValue(data, [
+          "heightCm", "height_cm", "height"
+        ]);
+
+        const goal = firstValue(data, [
+          "goal", "fitnessGoal", "fitness_goal", "primaryGoal"
+        ]);
+
+        setText("welcomeName", name.split(/\s+/)[0]);
+        setText("sidebarName", name);
+        setText("sidebarEmail", email);
+        setText("accountName", name);
+        setText("accountEmail", email);
+        setText("sidebarAvatar", getInitials(name));
+
+        const avatar = getInitials(name);
+        setText("sidebarAvatar", avatar);
+
+        const weightNumber = displayNumber(weight);
+        const heightNumber = displayNumber(height);
+
+        setText("weightValue", weightNumber ? `${weightNumber} ` : "— ");
+        $("weightValue").innerHTML = weightNumber
+          ? `${weightNumber} <small>kg</small>`
+          : "— <small>kg</small>";
+
+        $("heightValue").innerHTML = heightNumber
+          ? `${heightNumber} <small>cm</small>`
+          : "— <small>cm</small>";
+
+        const bmi = calculateBMI(weight, height);
+
+        if (bmi !== null) {
+          setText("bmiValue", bmi.toFixed(1));
+          setText("bmiNote", bmiCategory(bmi));
+        } else {
+          setText("bmiValue", "—");
+          setText("bmiNote", "Add your height and weight to calculate BMI");
+        }
+
+        setText("goalValue", formatGoal(goal));
+
+        if (goal) {
+          setText("goalTitle", formatGoal(goal));
+          setText("goalDescription", "Your selected fitness goal is saved to your account. Keep your routine consistent and review your progress regularly.");
+        } else {
+          setText("goalTitle", "Make your profile yours.");
+          setText("goalDescription", "Choose a fitness goal in your profile to personalise your FITMIT experience.");
+        }
+
+        const completed = getProfileCompleted(user, data);
+
+        setText("accountStatus", "Your account is signed in.");
+
+        if (completed === true) {
+          setText("profileStatus", "Your profile is marked as complete.");
+          setText("profileCheckIcon", "✓");
+        } else if (completed === false) {
+          setText("profileStatus", "Finish or review your profile details.");
+          setText("profileCheckIcon", "○");
+        } else {
+          setText("profileStatus", "Profile status received; completion field not provided.");
+          setText("profileCheckIcon", "○");
+        }
+
+        setText("pageMessage", "Your dashboard is connected to your signed-in account.");
+
+        // New users who haven't completed onboarding should finish it.
+        // Existing completed accounts stay on the dashboard.
+        if (completed === false) {
+          setText("pageMessage", "Your account is signed in. Complete your profile to personalise your dashboard.");
+        }
+      }
+
+      async function loadDashboard() {
+        setText("pageMessage", "Connecting to FITMIT...");
+        try {
+          const response = await fetch(`${API_BASE}/auth/me`, {
+            method: "GET",
+            credentials: "include",
+            headers: { "Accept": "application/json" }
+          });
+
+          if (response.status === 401 || response.status === 403) {
+            window.location.replace(LOGIN_URL);
+            return;
+          }
+
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            throw new Error(result.message || `Request failed (${response.status})`);
+          }
+
+          // Support common response shapes without assuming a specific one.
+          const user = result.user || result;
+          const profile = result.profile || user.profile || {};
+
+          showHealthData(user, profile);
+        } catch (error) {
+          console.error("FITMIT dashboard error:", error);
+          setText(
+            "pageMessage",
+            "Could not load your account. Check that the backend is running and try refreshing."
+          );
+          setText("accountStatus", "Could not verify account.");
+          showToast("Could not load your account.");
+        }
+      }
+
+      function goToProfile() {
+        window.location.href = "/Frontend/pages/profile.html";
+      }
+
+      $("refreshButton").addEventListener("click", loadDashboard);
+      $("profileTopButton").addEventListener("click", goToProfile);
+      $("completeProfileButton").addEventListener("click", goToProfile);
+
+      // Feature cards use real page URLs. Keep only unimplemented feature actions informational.
+      document.querySelectorAll("[data-feature]").forEach(link => {
+        link.addEventListener("click", event => {
+          if (link.getAttribute("href") && !link.getAttribute("href").startsWith("#")) return;
+          event.preventDefault();
+          const feature = link.dataset.feature || "This feature";
+          if (feature === "My Diet Plan") window.location.href = "/Frontend/pages/nutrition-tracker.html";
+          else showToast(`${feature} is available from the feature cards or navigation.`);
+        });
+      });
+
+      $("logoutButton").addEventListener("click", async () => {
+        const button = $("logoutButton");
+        button.disabled = true;
+        button.textContent = "Signing out...";
+
+        try {
+          const response = await fetch(`${API_BASE}/auth/logout`, {
+            method: "POST",
+            credentials: "include"
+          });
+
+          if (!response.ok) {
+            throw new Error("Sign-out request failed.");
+          }
+
+          window.location.replace(LOGIN_URL);
+        } catch (error) {
+          console.error("FITMIT logout error:", error);
+          button.disabled = false;
+          button.textContent = "Sign out";
+          showToast("Could not sign out. Please try again.");
+        }
+      });
+
+      loadDashboard();
+    })();
+  </script>
+</body>
+</html>

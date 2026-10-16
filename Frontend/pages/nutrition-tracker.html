@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101719">
+  <title>Nutrition Tracker | FITMIT</title>
+  <style>
+    :root {
+       --bg: #101410;
+  --panel: #151a16;
+  --surface: #1b211c;
+  --accent: #30e8c0;
+  --accent-hover: #58f5d2;
+  --text: #f3f5ef;
+  --muted: #929a91;
+  --border: #2b332c;
+  --danger: #ff7777;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+      
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    a { color: inherit; text-decoration: none; }
+
+    .app { max-width: 1440px; margin: auto; padding: 24px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 30px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      background: var(--cyan); color: #071719; border-radius: 14px;
+      font-weight: 900; font-size: 19px;
+    }
+    .brand h1 { font-size: 20px; margin: 0; letter-spacing: 1px; }
+    .brand p { color: var(--muted); margin: 4px 0 0; font-size: 12px; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line); border-radius: 11px; padding: 11px 15px;
+      color: var(--ink); background: var(--surface); font-weight: 650;
+    }
+    .btn:hover { background: var(--card-hover); }
+    .btn.primary { background: var(--cyan); color: #071719; border-color: var(--cyan); }
+    .btn.danger { color: var(--red); }
+    .btn.small { padding: 7px 10px; font-size: 12px; }
+
+    .intro { margin-bottom: 25px; }
+    .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+    .intro h2 { font-size: clamp(27px, 4vw, 38px); margin: 9px 0; }
+    .intro p { color: var(--muted); line-height: 1.6; margin: 0; max-width: 650px; }
+
+    .datebar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 20px; flex-wrap: wrap;
+      padding: 15px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+    .datebar label { color: var(--muted); font-size: 13px; }
+    input, select {
+      color: var(--ink); background: #111c1f; border: 1px solid var(--line);
+      border-radius: 10px; padding: 11px 12px; outline: none; min-width: 0;
+    }
+    input:focus, select:focus { border-color: var(--cyan); }
+    input[type="date"] { margin-left: 8px; }
+    .date-actions { display: flex; gap: 8px; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px; margin-bottom: 22px;
+    }
+    .stat {
+      padding: 19px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--card); min-width: 0;
+    }
+    .stat .label { color: var(--muted); font-size: 13px; }
+    .stat .value { font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin: 12px 0 5px; }
+    .stat .unit { color: var(--muted); font-size: 12px; }
+    .progress { height: 6px; border-radius: 10px; background: #0e181a; margin-top: 15px; overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 0; background: var(--cyan); border-radius: inherit; transition: width .25s; }
+    .stat:nth-child(2) .progress span { background: #75e6ad; }
+    .stat:nth-child(3) .progress span { background: #9e9bff; }
+    .stat:nth-child(4) .progress span { background: #ffbc75; }
+    .target { color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); gap: 20px; align-items: start; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 21px; min-width: 0;
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .panel h3 { margin: 0; font-size: 18px; }
+    .sub { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.5; }
+    .search { width: 100%; margin-bottom: 12px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip {
+      border: 1px solid var(--line); border-radius: 30px; padding: 8px 12px;
+      color: var(--muted); background: transparent; font-size: 12px;
+    }
+    .chip.active { background: rgba(48,232,232,.12); color: var(--cyan); border-color: var(--cyan); }
+    .food-list { display: grid; gap: 10px; }
+    .food {
+      display: grid; grid-template-columns: 46px minmax(0, 1fr) auto;
+      gap: 12px; align-items: center; padding: 12px;
+      border: 1px solid var(--line); border-radius: 14px;
+      background: var(--card); min-width: 0;
+    }
+    .food-icon {
+      width: 46px; height: 46px; display: grid; place-items: center;
+      background: #253a3e; border-radius: 12px; font-size: 24px;
+    }
+    .food h4 { margin: 0 0 5px; font-size: 14px; }
+    .food p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .food .kcal { color: var(--cyan); font-size: 12px; font-weight: 750; margin-top: 4px; }
+    .add-btn {
+      border: 0; border-radius: 10px; padding: 10px 12px;
+      background: var(--cyan); color: #071719; font-weight: 800;
+    }
+    .empty { color: var(--muted); text-align: center; padding: 28px 12px; line-height: 1.6; }
+    .notice { margin-top: 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+    .meal-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 16px 0; padding-bottom: 4px; }
+    .meal-tabs .chip { white-space: nowrap; }
+    .entry-list { display: grid; gap: 10px; }
+    .entry {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; border-bottom: 1px solid var(--line); padding: 12px 0;
+    }
+    .entry:last-child { border-bottom: 0; }
+    .entry h4 { font-size: 13px; margin: 0 0 5px; }
+    .entry p { font-size: 11px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .entry-right { display: flex; align-items: center; gap: 10px; }
+    .entry-kcal { color: var(--cyan); font-weight: 750; font-size: 12px; white-space: nowrap; }
+    .remove {
+      background: transparent; border: 1px solid var(--line); color: var(--red);
+      border-radius: 8px; padding: 6px 9px;
+    }
+    .summary { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 17px; }
+    .summary h4 { margin: 0 0 12px; font-size: 13px; }
+    .nutrient-line { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; padding: 7px 0; }
+    .nutrient-line strong { color: var(--ink); }
+    .message { font-size: 12px; line-height: 1.5; color: var(--muted); min-height: 18px; margin: 10px 0; }
+    .message.error { color: var(--red); }
+    .message.success { color: var(--green); }
+    .bottom-note { color: var(--muted); font-size: 11px; text-align: center; padding: 28px 0 8px; }
+
+    @media (max-width: 1000px) {
+      .layout { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .app { padding: 16px; }
+      .topbar { margin-bottom: 24px; }
+      .top-actions { width: 100%; }
+      .top-actions .btn { flex: 1; }
+      .datebar { align-items: flex-start; }
+      .datebar input[type="date"] { display: block; margin: 8px 0 0; width: 100%; }
+      .date-actions { width: 100%; }
+      .date-actions .btn { flex: 1; }
+      .stats { gap: 10px; }
+      .stat { padding: 14px; }
+      .panel { padding: 15px; }
+      .food { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 9px; padding: 10px; }
+      .food-icon { width: 38px; height: 38px; font-size: 20px; }
+      .add-btn { padding: 9px 10px; }
+      .entry-right { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="dashboard.html" aria-label="FITMIT dashboard">
+        <div class="logo">F</div>
+        <div>
+          <h1>FITMIT</h1>
+          <p>NUTRITION TRACKER</p>
+        </div>
+      </a>
+      <div class="top-actions">
+        <a class="btn" href="health-overview.html">Health Overview</a>
+        <a class="btn" href="profile.html">My Profile</a>
+        <a class="btn" href="dashboard.html">Dashboard</a>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">YOUR DAILY FUEL</div>
+      <h2>Eat better. Track smarter.</h2>
+      <p>Track your meals, understand your nutrition, and build consistent habits. Your food log is saved to your FITMIT account.</p>
+    </section>
+
+    <section class="datebar">
+      <div>
+        <label for="logDate">Tracking date</label>
+        <input type="date" id="logDate">
+      </div>
+      <div class="date-actions">
+        <button class="btn" id="todayBtn" type="button">Today</button>
+        <button class="btn" id="refreshBtn" type="button">Refresh</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Daily nutrition totals">
+      <article class="stat">
+        <div class="label">Calories consumed</div>
+        <div class="value"><span id="caloriesValue">0</span></div>
+        <div class="unit">kcal today</div>
+        <div class="progress"><span id="caloriesProgress"></span></div>
+        <div class="target" id="caloriesTarget">Daily target not set</div>
+      </article>
+      <article class="stat">
+        <div class="label">Protein</div>
+        <div class="value"><span id="proteinValue">0</span><span class="unit"> g</span></div>
+        <div class="progress"><span id="proteinProgress"></span></div>
+        <div class="target" id="proteinTarget">Daily target not set</div>
+      </article>
+      <article class="stat">
+        <div class="label">Carbohydrates</div>
+        <div class="value"><span id="carbsValue">0</span><span class="unit"> g</span></div>
+        <div class="progress"><span id="carbsProgress"></span></div>
+        <div class="target" id="carbsTarget">Daily target not set</div>
+      </article>
+      <article class="stat">
+        <div class="label">Fat</div>
+        <div class="value"><span id="fatValue">0</span><span class="unit"> g</span></div>
+        <div class="progress"><span id="fatProgress"></span></div>
+        <div class="target" id="fatTarget">Daily target not set</div>
+      </article>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Find food</h3>
+            <div class="sub">Choose a food and add the number of servings you ate.</div>
+          </div>
+        </div>
+        <input id="foodSearch" class="search" type="search" placeholder="Search poha, dal, rice, eggs..." autocomplete="off" aria-label="Search foods">
+        <div class="filters" id="foodFilters" aria-label="Food categories"></div>
+        <div id="foodList" class="food-list"></div>
+        <div class="notice">Nutrition figures are approximate per serving. Homemade recipes and brands can vary. This tracker is for general awareness, not medical advice.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Your food log</h3>
+            <div class="sub" id="logSubtitle">Foods saved for your selected date.</div>
+          </div>
+          <button id="clearViewBtn" class="btn small" type="button">Clear view</button>
+        </div>
+        <div class="meal-tabs" id="mealFilters">
+          <button class="chip active" data-meal="All" type="button">All meals</button>
+          <button class="chip" data-meal="Breakfast" type="button">Breakfast</button>
+          <button class="chip" data-meal="Lunch" type="button">Lunch</button>
+          <button class="chip" data-meal="Dinner" type="button">Dinner</button>
+          <button class="chip" data-meal="Snack" type="button">Snacks</button>
+        </div>
+        <div id="entryList" class="entry-list"></div>
+        <div class="summary">
+          <h4>Nutrition breakdown</h4>
+          <div class="nutrient-line"><span>Protein</span><strong id="sumProtein">0 g</strong></div>
+          <div class="nutrient-line"><span>Carbohydrates</span><strong id="sumCarbs">0 g</strong></div>
+          <div class="nutrient-line"><span>Fat</span><strong id="sumFat">0 g</strong></div>
+          <div class="nutrient-line"><span>Fibre</span><strong id="sumFibre">0 g</strong></div>
+        </div>
+        <div id="statusMessage" class="message" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <footer class="bottom-note">FITMIT · Small habits, stronger you.</footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    const API_BASE = "http://localhost:3000/api";
+
+    // Nutrition estimates per one listed serving.
+    const FOODS = [
+      { id:"poha", name:"Poha", serving:"1 medium bowl (200 g)", category:"Indian", icon:"🍲", calories:250, protein:5, carbs:45, fat:6, fibre:3 },
+      { id:"upma", name:"Vegetable upma", serving:"1 medium bowl (200 g)", category:"Indian", icon:"🥣", calories:230, protein:6, carbs:38, fat:7, fibre:4 },
+      { id:"idli", name:"Idli", serving:"2 medium pieces (120 g)", category:"Indian", icon:"⚪", calories:150, protein:5, carbs:30, fat:1, fibre:2 },
+      { id:"dosa", name:"Plain dosa", serving:"1 medium dosa (100 g)", category:"Indian", icon:"🥞", calories:170, protein:4, carbs:28, fat:5, fibre:2 },
+      { id:"chapati", name:"Chapati", serving:"1 medium chapati (40 g)", category:"Indian", icon:"🫓", calories:120, protein:3.5, carbs:20, fat:3, fibre:3 },
+      { id:"rice", name:"Cooked white rice", serving:"1 cup cooked (158 g)", category:"Indian", icon:"🍚", calories:205, protein:4.3, carbs:45, fat:0.4, fibre:0.6 },
+      { id:"dal", name:"Cooked dal", serving:"1 bowl (180 g)", category:"Indian", icon:"🍛", calories:180, protein:10, carbs:27, fat:4, fibre:8 },
+      { id:"sabzi", name:"Mixed vegetable sabzi", serving:"1 bowl (150 g)", category:"Indian", icon:"🥘", calories:130, protein:3, carbs:16, fat:6, fibre:5 },
+      { id:"curd", name:"Plain curd", serving:"1 bowl (150 g)", category:"Dairy", icon:"🥛", calories:92, protein:5.2, carbs:7, fat:4.5, fibre:0 },
+      { id:"milk", name:"Cow's milk", serving:"1 glass (250 ml)", category:"Dairy", icon:"🥛", calories:150, protein:8, carbs:12, fat:8, fibre:0 },
+      { id:"paneer", name:"Paneer", serving:"100 g", category:"Protein", icon:"🧀", calories:265, protein:18, carbs:4, fat:20, fibre:0 },
+      { id:"egg", name:"Boiled egg", serving:"1 large egg (50 g)", category:"Protein", icon:"🥚", calories:78, protein:6.3, carbs:0.6, fat:5.3, fibre:0 },
+      { id:"chicken", name:"Cooked chicken breast", serving:"100 g", category:"Protein", icon:"🍗", calories:165, protein:31, carbs:0, fat:3.6, fibre:0 },
+      { id:"tofu", name:"Tofu", serving:"100 g", category:"Protein", icon:"🧊", calories:76, protein:8, carbs:1.9, fat:4.8, fibre:0.3 },
+      { id:"oats", name:"Oats (dry)", serving:"40 g", category:"Grains", icon:"🥣", calories:152, protein:5.3, carbs:27, fat:2.7, fibre:4 },
+      { id:"banana", name:"Banana", serving:"1 medium (118 g)", category:"Fruit", icon:"🍌", calories:105, protein:1.3, carbs:27, fat:0.4, fibre:3.1 },
+      { id:"apple", name:"Apple", serving:"1 medium (182 g)", category:"Fruit", icon:"🍎", calories:95, protein:0.5, carbs:25, fat:0.3, fibre:4.4 },
+      { id:"almonds", name:"Almonds", serving:"20 g", category:"Nuts", icon:"🥜", calories:116, protein:4.2, carbs:4.3, fat:10, fibre:2.5 },
+      { id:"peanuts", name:"Roasted peanuts", serving:"30 g", category:"Nuts", icon:"🥜", calories:170, protein:7.7, carbs:4.8, fat:14.5, fibre:2.5 },
+      { id:"peanut-butter", name:"Peanut butter", serving:"1 tbsp (16 g)", category:"Nuts", icon:"🥜", calories:94, protein:3.6, carbs:3.2, fat:8, fibre:1 },
+      { id:"whey", name:"Whey protein powder", serving:"1 scoop (30 g)", category:"Protein", icon:"💪", calories:120, protein:24, carbs:3, fat:2, fibre:0 },
+      { id:"sprouts", name:"Mixed sprouts", serving:"1 bowl (150 g)", category:"Protein", icon:"🌱", calories:120, protein:9, carbs:20, fat:1, fibre:6 },
+      { id:"sweet-potato", name:"Boiled sweet potato", serving:"150 g", category:"Indian", icon:"🍠", calories:135, protein:2.5, carbs:31, fat:0.2, fibre:4.5 },
+      { id:"orange", name:"Orange", serving:"1 medium (130 g)", category:"Fruit", icon:"🍊", calories:62, protein:1.2, carbs:15.4, fat:0.2, fibre:3.1 }
+    ];
+
+    const CATEGORIES = ["All", "Indian", "Protein", "Dairy", "Grains", "Fruit", "Nuts"];
+    const state = {
+      date: "",
+      entries: [],
+      category: "All",
+      meal: "All",
+      targets: { calories: 2000, protein: 100, carbs: 250, fat: 65 }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const todayKey = () => {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+    };
+    const number = (value) => Number(value || 0);
+    const fmt = (value) => number(value).toLocaleString("en-IN", { maximumFractionDigits: 1 });
+    const safeText = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+
+    function showMessage(message, type = "") {
+      const element = $("statusMessage");
+      element.textContent = message;
+      element.className = `message ${type}`.trim();
+    }
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        credentials: "include",
+        headers: {
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      let data = {};
+      try { data = await response.json(); } catch (_) {}
+
+      if (response.status === 401) {
+        showMessage("Your session has expired. Please log in again.", "error");
+        setTimeout(() => {
+          window.location.href = "../index.html";
+        }, 1200);
+        throw new Error("Not authenticated");
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || "The request could not be completed.");
+      }
+
+      return data;
+    }
+
+    function renderFilters() {
+      $("foodFilters").innerHTML = CATEGORIES.map((category) => `
+        <button type="button" class="chip ${state.category === category ? "active" : ""}"
+          data-category="${safeText(category)}">${safeText(category)}</button>
+      `).join("");
+    }
+
+    function renderFoods() {
+      const query = $("foodSearch").value.trim().toLowerCase();
+      const foods = FOODS.filter((food) => {
+        const matchesQuery = `${food.name} ${food.category} ${food.serving}`.toLowerCase().includes(query);
+        const matchesCategory = state.category === "All" || food.category === state.category;
+        return matchesQuery && matchesCategory;
+      });
+
+      if (!foods.length) {
+        $("foodList").innerHTML = '<div class="empty">No foods found. Try another search or category.</div>';
+        return;
+      }
+
+      $("foodList").innerHTML = foods.map((food) => `
+        <article class="food">
+          <div class="food-icon" aria-hidden="true">${food.icon}</div>
+          <div>
+            <h4>${safeText(food.name)}</h4>
+            <p>${safeText(food.serving)}</p>
+            <p class="kcal">${fmt(food.calories)} kcal · P ${fmt(food.protein)} g · C ${fmt(food.carbs)} g</p>
+          </div>
+          <button class="add-btn" type="button" data-add="${safeText(food.id)}" aria-label="Add ${safeText(food.name)}">+</button>
+        </article>
+      `).join("");
+    }
+
+    function getTotals(entries = state.entries) {
+      return entries.reduce((total, entry) => {
+        total.calories += number(entry.calories);
+        total.protein += number(entry.protein);
+        total.carbs += number(entry.carbs);
+        total.fat += number(entry.fat);
+        total.fibre += number(entry.fibre);
+        return total;
+      }, { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 });
+    }
+
+    function setProgress(id, value, target) {
+      const percentage = target > 0 ? Math.min(100, (value / target) * 100) : 0;
+      $(`${id}Progress`).style.width = `${percentage}%`;
+    }
+
+    function renderTotals() {
+      const totals = getTotals();
+      $("caloriesValue").textContent = fmt(totals.calories);
+      $("proteinValue").textContent = fmt(totals.protein);
+      $("carbsValue").textContent = fmt(totals.carbs);
+      $("fatValue").textContent = fmt(totals.fat);
+
+      setProgress("calories", totals.calories, state.targets.calories);
+      setProgress("protein", totals.protein, state.targets.protein);
+      setProgress("carbs", totals.carbs, state.targets.carbs);
+      setProgress("fat", totals.fat, state.targets.fat);
+
+      $("caloriesTarget").textContent = `${fmt(totals.calories)} / ${fmt(state.targets.calories)} kcal target`;
+      $("proteinTarget").textContent = `${fmt(totals.protein)} / ${fmt(state.targets.protein)} g target`;
+      $("carbsTarget").textContent = `${fmt(totals.carbs)} / ${fmt(state.targets.carbs)} g target`;
+      $("fatTarget").textContent = `${fmt(totals.fat)} / ${fmt(state.targets.fat)} g target`;
+
+      $("sumProtein").textContent = `${fmt(totals.protein)} g`;
+      $("sumCarbs").textContent = `${fmt(totals.carbs)} g`;
+      $("sumFat").textContent = `${fmt(totals.fat)} g`;
+      $("sumFibre").textContent = `${fmt(totals.fibre)} g`;
+    }
+
+    function renderEntries() {
+      const entries = state.entries.filter((entry) => state.meal === "All" || (entry.meal || "Snack") === state.meal);
+
+      if (!entries.length) {
+        $("entryList").innerHTML = '<div class="empty">No food entries here yet.<br>Add food from the left to start tracking.</div>';
+      } else {
+        $("entryList").innerHTML = entries.map((entry) => `
+          <article class="entry">
+            <div>
+              <h4>${safeText(entry.name)}</h4>
+              <p>${fmt(entry.quantity)} × ${safeText(entry.serving)} · ${safeText(entry.meal || "Snack")}</p>
+              <p>P ${fmt(entry.protein)} g · C ${fmt(entry.carbs)} g · F ${fmt(entry.fat)} g</p>
+            </div>
+            <div class="entry-right">
+              <span class="entry-kcal">${fmt(entry.calories)} kcal</span>
+              <button class="remove" type="button" data-remove="${safeText(entry.id)}" aria-label="Remove ${safeText(entry.name)}">×</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      $("logSubtitle").textContent = `${state.entries.length} food ${state.entries.length === 1 ? "entry" : "entries"} saved for ${state.date}.`;
+      renderTotals();
+    }
+
+    async function loadLog() {
+      state.date = $("logDate").value;
+      showMessage("Loading your saved food log…");
+      $("refreshBtn").disabled = true;
+
+      try {
+        const data = await apiRequest(`/nutrition?date=${encodeURIComponent(state.date)}`);
+        const log = data.log || {};
+        state.entries = (log.entries || []).map((entry) => ({
+          ...entry,
+          meal: entry.meal || "Snack"
+        }));
+        renderEntries();
+        showMessage("Your saved nutrition log is up to date.", "success");
+      } catch (error) {
+        if (error.message !== "Not authenticated") {
+          showMessage(error.message || "Unable to load your food log.", "error");
+        }
+      } finally {
+        $("refreshBtn").disabled = false;
+      }
+    }
+
+    async function addFood(foodId) {
+      const food = FOODS.find((item) => item.id === foodId);
+      if (!food) return;
+
+      const quantityInput = prompt(`How many servings of ${food.name} did you eat?\nServing: ${food.serving}`, "1");
+      if (quantityInput === null) return;
+
+      const quantity = Number(quantityInput);
+      if (!Number.isFinite(quantity) || quantity < 0.25 || quantity > 100) {
+        showMessage("Enter a quantity between 0.25 and 100 servings.", "error");
+        return;
+      }
+
+      const meals = ["Breakfast", "Lunch", "Dinner", "Snack"];
+      const mealAnswer = prompt(`Choose meal: ${meals.join(", ")}`, "Snack");
+      if (mealAnswer === null) return;
+
+      const meal = meals.find((item) => item.toLowerCase() === mealAnswer.trim().toLowerCase());
+      if (!meal) {
+        showMessage("Please enter Breakfast, Lunch, Dinner, or Snack.", "error");
+        return;
+      }
+
+      showMessage(`Adding ${food.name}…`);
+
+      try {
+        const data = await apiRequest("/nutrition", {
+          method: "POST",
+          body: JSON.stringify({
+            dateKey: state.date,
+            foodId: food.id,
+            name: food.name,
+            serving: food.serving,
+            quantity,
+            calories: food.calories,
+            protein: food.protein,
+            carbs: food.carbs,
+            fat: food.fat,
+            fibre: food.fibre
+          })
+        });
+
+        state.entries = (data.log.entries || []).map((entry) => ({
+          ...entry,
+          meal: entry.meal || (entry.foodId === food.id ? meal : "Snack")
+        }));
+
+        // Meal label is displayed locally for this page version.
+        // It is not yet persisted by the current backend model.
+        const added = state.entries[state.entries.length - 1];
+        if (added && added.foodId === food.id) added.meal = meal;
+
+        renderEntries();
+        showMessage(`${food.name} added successfully.`, "success");
+      } catch (error) {
+        if (error.message !== "Not authenticated") showMessage(error.message, "error");
+      }
+    }
+
+    async function removeFood(entryId) {
+      if (!entryId) return;
+      if (!confirm("Remove this food entry from your log?")) return;
+
+      showMessage("Removing food…");
+
+      try {
+        const data = await apiRequest(`/nutrition/${encodeURIComponent(entryId)}?date=${encodeURIComponent(state.date)}`, {
+          method: "DELETE"
+        });
+        state.entries = (data.log.entries || []).map((entry) => ({
+          ...entry,
+          meal: entry.meal || "Snack"
+        }));
+        renderEntries();
+        showMessage("Food removed from your log.", "success");
+      } catch (error) {
+        if (error.message !== "Not authenticated") showMessage(error.message, "error");
+      }
+    }
+
+    $("foodSearch").addEventListener("input", renderFoods);
+
+    $("foodFilters").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      state.category = button.dataset.category;
+      renderFilters();
+      renderFoods();
+    });
+
+    $("foodList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-add]");
+      if (button) addFood(button.dataset.add);
+    });
+
+    $("entryList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove]");
+      if (button) removeFood(button.dataset.remove);
+    });
+
+    $("mealFilters").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-meal]");
+      if (!button) return;
+      state.meal = button.dataset.meal;
+      $("mealFilters").querySelectorAll("[data-meal]").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.meal === state.meal);
+      });
+      renderEntries();
+    });
+
+    $("logDate").addEventListener("change", loadLog);
+    $("todayBtn").addEventListener("click", () => {
+      $("logDate").value = todayKey();
+      loadLog();
+    });
+    $("refreshBtn").addEventListener("click", loadLog);
+    $("clearViewBtn").addEventListener("click", () => {
+      state.meal = "All";
+      $("mealFilters").querySelectorAll("[data-meal]").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.meal === "All");
+      });
+      renderEntries();
+      showMessage("Showing all meals for this date.");
+    });
+
+    async function initialize() {
+      $("logDate").value = todayKey();
+      state.date = $("logDate").value;
+      renderFilters();
+      renderFoods();
+      renderEntries();
+      await loadLog();
+    }
+
+    initialize();
+  </script>
+
+<nav class="fitmit-mobile-nav" aria-label="Main navigation"><a href="dashboard.html"><span>⌂</span>Home</a><a href="health-overview.html"><span>♡</span>Health</a><a href="food-scan.html"><span>▦</span>Scan Food</a><a href="exercises.html"><span>↗</span>Exercise</a><a href="profile.html"><span>◎</span>Profile</a></nav>
+<style>.fitmit-mobile-nav{display:none}@media(max-width:760px){.fitmit-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:100;left:0;right:0;bottom:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(13,21,24,.97);backdrop-filter:blur(16px);border-top:1px solid #2b332c}.fitmit-mobile-nav a{display:grid;justify-items:center;gap:4px;color:#929a91;text-decoration:none;font:9px "DM Sans",sans-serif;padding:4px 1px}.fitmit-mobile-nav a span{font-size:19px}.fitmit-mobile-nav a:focus,.fitmit-mobile-nav a:hover{color:#30e8c0}body{padding-bottom:0}}</style>
+</body>
+</html>

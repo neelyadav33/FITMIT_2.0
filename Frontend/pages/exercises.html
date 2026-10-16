@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercises | FITMIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/exercises.css">
+  <script defer src="../js/exercises.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html">FITMIT<span>.</span></a>
+    <a class="profile-link" href="profile.html">My Profile ↗</a>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">YOUR PERSONAL TRAINING SPACE</p>
+      <h1>Your effort.<br><span>Your evolution.</span></h1>
+      <p>Workouts selected around your goals, fitness level, available equipment and time.</p>
+      <a href="#planner" class="primary-button">Build my workout ↗</a>
+    </section>
+
+    <section class="profile-banner">
+      <div class="status-icon">✳</div>
+      <div>
+        <strong id="profileTitle">Personalizing your training</strong>
+        <p id="profileStatus">Loading your saved profile...</p>
+      </div>
+      <button class="small-button" id="refreshProfile" type="button">Refresh</button>
+    </section>
+
+    <section id="planner" class="section">
+      <p class="eyebrow">01 / WORKOUT BUILDER</p>
+      <h2>Let's make it <span>yours.</span></h2>
+
+      <form id="workoutForm" class="panel">
+        <label>
+          YOUR FITNESS GOAL
+          <select id="goal">
+            <option value="lose">Lose weight / improve endurance</option>
+            <option value="gain">Gain weight / build muscle</option>
+            <option value="muscle">Build strength and muscle</option>
+            <option value="maintain">Maintain fitness</option>
+            <option value="general">Improve general fitness</option>
+          </select>
+        </label>
+
+        <label>
+          TRAINING ENVIRONMENT
+          <select id="environment">
+            <option value="home">Home workout</option>
+            <option value="gym">Gym workout</option>
+          </select>
+        </label>
+
+        <label>
+          AVAILABLE TIME
+          <select id="duration">
+            <option value="15">15 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="30" selected>30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </label>
+
+        <label>
+          EXPERIENCE LEVEL
+          <select id="experience">
+            <option value="auto">Use my profile / choose for me</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </label>
+
+        <label>
+          WORKOUT FOCUS
+          <select id="focus">
+            <option value="full">Full body</option>
+            <option value="upper">Upper body</option>
+            <option value="lower">Lower body</option>
+            <option value="core">Core and stability</option>
+            <option value="cardio">Cardio and endurance</option>
+            <option value="push">Push day</option>
+            <option value="pull">Pull day</option>
+          </select>
+        </label>
+
+        <label>
+          EQUIPMENT
+          <select id="equipment">
+            <option value="auto">Use environment defaults</option>
+            <option value="none">No equipment</option>
+            <option value="basic">Basic equipment</option>
+            <option value="full">Full gym equipment</option>
+          </select>
+        </label>
+
+        <button class="primary-button full-width" type="submit">
+          Generate my workout ↗
+        </button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="results" class="section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / YOUR PERSONAL PLAN</p>
+          <h2>Today's <span>line-up.</span></h2>
+        </div>
+        <button id="regenerate" class="small-button" type="button">Regenerate ↻</button>
+      </div>
+
+      <div class="stats">
+        <div class="panel"><small>DURATION</small><strong id="planDuration">30 min</strong></div>
+        <div class="panel"><small>EXERCISES</small><strong id="planCount">0</strong></div>
+        <div class="panel"><small>LEVEL</small><strong id="planLevel">Beginner</strong></div>
+      </div>
+
+      <div class="panel progress-panel">
+        <div class="progress-heading">
+          <span>SESSION PROGRESS</span>
+          <strong id="progressText">0 completed</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+
+      <div id="planList" class="plan-list"></div>
+
+      <div class="panel finish-panel">
+        <div>
+          <strong id="finishTitle">Ready when you are.</strong>
+          <p id="finishText">Prioritize technique over speed.</p>
+        </div>
+        <button id="finishWorkout" class="primary-button" type="button">Finish workout ✓</button>
+      </div>
+    </section>
+
+    <section id="library" class="section">
+      <p class="eyebrow">03 / MOVEMENT LIBRARY</p>
+      <h2>Know your <span>moves.</span></h2>
+
+      <input id="search" class="search" type="search"
+        placeholder="Search exercises or muscle groups..." aria-label="Search exercises">
+
+      <div id="filters" class="filters">
+        <button class="filter active" data-category="all" type="button">All</button>
+        <button class="filter" data-category="chest" type="button">Chest</button>
+        <button class="filter" data-category="back" type="button">Back</button>
+        <button class="filter" data-category="legs" type="button">Legs</button>
+        <button class="filter" data-category="shoulders" type="button">Shoulders</button>
+        <button class="filter" data-category="arms" type="button">Arms</button>
+        <button class="filter" data-category="core" type="button">Core</button>
+        <button class="filter" data-category="cardio" type="button">Cardio</button>
+      </div>
+
+      <div id="libraryGrid" class="library-grid"></div>
+      <p id="emptyLibrary" class="message" hidden>No exercises found.</p>
+    </section>
+
+    <aside class="safety-note">
+      <strong>Train with care.</strong>
+      Warm up before exercise, use controlled movements, and stop if you feel sharp pain,
+      dizziness or unusual shortness of breath. This planner provides general fitness
+      guidance, not medical advice.
+    </aside>
+
+    <footer>FITMIT<span>.</span> <small>ONE SESSION AT A TIME.</small></footer>
+  </main>
+
+  <dialog id="exerciseDialog">
+    <button id="closeDialog" class="close-button" type="button" aria-label="Close">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<nav class="fitmit-mobile-nav" aria-label="Main navigation"><a href="dashboard.html"><span>⌂</span>Home</a><a href="health-overview.html"><span>♡</span>Health</a><a href="food-scan.html"><span>▦</span>Scan Food</a><a href="exercises.html"><span>↗</span>Exercise</a><a href="profile.html"><span>◎</span>Profile</a></nav>
+<style>.fitmit-mobile-nav{display:none}@media(max-width:760px){.fitmit-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:100;left:0;right:0;bottom:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(13,21,24,.97);backdrop-filter:blur(16px);border-top:1px solid #2b332c}.fitmit-mobile-nav a{display:grid;justify-items:center;gap:4px;color:#929a91;text-decoration:none;font:9px "DM Sans",sans-serif;padding:4px 1px}.fitmit-mobile-nav a span{font-size:19px}.fitmit-mobile-nav a:focus,.fitmit-mobile-nav a:hover{color:#30e8c0}body{padding-bottom:0}}</style>
+</body>
+</html>

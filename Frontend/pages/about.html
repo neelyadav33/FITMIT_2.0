@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About FITMIT</title>
+  <link rel="stylesheet" href="/Frontend/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      --bg: #101410;
+  --panel: #151a16;
+  --surface: #1b211c;
+  --accent: #30e8c0;
+  --accent-hover: #58f5d2;
+  --text: #f3f5ef;
+  --muted: #929a91;
+  --border: #2b332c;
+  --danger: #ff7777;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+    }
+
+    .about-wrap {
+      width: min(100% - 32px, 950px);
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    .back-link {
+      color: #30e8c0;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .about-hero {
+      margin-top: 35px;
+      padding: clamp(25px, 6vw, 55px);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at top right, rgba(48,232,232,.12), transparent 45%),
+        #111a1e;
+    }
+
+    .eyebrow {
+      color: #30e8c0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Syne, sans-serif;
+    }
+
+    h1 {
+      margin: 16px 0;
+      font-size: clamp(35px, 7vw, 60px);
+      letter-spacing: -2px;
+    }
+
+    h1 span { color: #30e8c0; }
+
+    .intro {
+      max-width: 650px;
+      color: #a3b2b5;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .creator-card {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 20px;
+      background: #172327;
+      border: 1px solid rgba(48,232,232,.18);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .signature {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      border: 1px solid rgba(48,232,232,.25);
+      background: #0b1114;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .signature img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .signature-fallback {
+      color: #30e8c0;
+      font-family: Syne, sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .creator-card h2 {
+      font-size: 22px;
+      margin: 0 0 7px;
+    }
+
+    .creator-card p {
+      color: #a3b2b5;
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .made-with-love {
+      color: #30e8c0 !important;
+      margin-top: 8px !important;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .value-card {
+      padding: 23px;
+      background: #111a1e;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+    }
+
+    .value-card .icon {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .value-card h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+
+    .value-card p {
+      color: #a3b2b5;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .feedback-cta {
+      margin-top: 20px;
+      padding: 25px;
+      border-radius: 20px;
+      background: #30e8c0;
+      color: #071719;
+    }
+
+    .feedback-cta h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .feedback-cta p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .feedback-button {
+      display: inline-block;
+      background: #0b1114;
+      color: #f2f7f7;
+      border-radius: 11px;
+      padding: 12px 16px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      padding-top: 30px;
+      color: #84979a;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 650px) {
+      .values { grid-template-columns: 1fr; }
+      .creator-card { align-items: flex-start; padding: 18px; }
+      .signature { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="about-wrap">
+    <a class="back-link" href="/Frontend/pages/dashboard.html">← Back to dashboard</a>
+
+    <section class="about-hero">
+      <div class="eyebrow">The story behind FITMIT</div>
+      <h1>Better habits.<br>Better <span>you.</span></h1>
+
+      <p class="intro">
+        FITMIT brings fitness, nutrition and everyday health tools together
+        in one place. Our aim is to make it easier to understand your habits,
+        work towards your goals and build a routine that fits your life.
+      </p>
+
+      <div class="creator-card">
+        <div class="signature">
+          <!-- Add your transparent PNG signature/logo later:
+               Frontend/assets/neel-signature.png -->
+          <img
+            src="/Frontend/assets/neel-signature.png"
+            alt="Neel Yadav signature"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          >
+          <span class="signature-fallback" style="display:none;">NY</span>
+        </div>
+
+        <div>
+          <h2>Neel Yadav</h2>
+          <p>Creator of FITMIT</p>
+          <p class="made-with-love">Made with love ♥</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="values">
+      <article class="value-card">
+        <div class="icon">♡</div>
+        <h2>Health made simpler</h2>
+        <p>Bring your fitness information and daily health tools into one convenient experience.</p>
+      </article>
+
+      <article class="value-card">
+        <div class="icon">↗</div>
+        <h2>Progress at your pace</h2>
+        <p>Build consistent habits around your own routine, preferences and goals.</p>
+      </article>
+
+      <article class="value-card">
+        <div class="icon">✳</div>
+        <h2>Keep improving</h2>
+        <p>FITMIT is designed to grow with feedback and ideas from the people who use it.</p>
+      </article>
+    </section>
+
+    <section class="feedback-cta">
+      <h2>Your feedback matters.</h2>
+      <p>
+        Help us improve FITMIT. Share your experience, leave a comment
+        and rate the platform.
+      </p>
+      <a class="feedback-button" href="/Frontend/pages/feedback.html">
+        Share feedback ↗
+      </a>
+    </section>
+
+    <footer>FITMIT · Made with love ♥</footer>
+  </main>
+
+<nav class="fitmit-mobile-nav" aria-label="Main navigation"><a href="dashboard.html"><span>⌂</span>Home</a><a href="health-overview.html"><span>♡</span>Health</a><a href="food-scan.html"><span>▦</span>Scan Food</a><a href="exercises.html"><span>↗</span>Exercise</a><a href="profile.html"><span>◎</span>Profile</a></nav>
+<style>.fitmit-mobile-nav{display:none}@media(max-width:760px){.fitmit-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:100;left:0;right:0;bottom:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(13,21,24,.97);backdrop-filter:blur(16px);border-top:1px solid #2b332c}.fitmit-mobile-nav a{display:grid;justify-items:center;gap:4px;color:#929a91;text-decoration:none;font:9px "DM Sans",sans-serif;padding:4px 1px}.fitmit-mobile-nav a span{font-size:19px}.fitmit-mobile-nav a:focus,.fitmit-mobile-nav a:hover{color:#30e8c0}body{padding-bottom:0}}</style>
+</body>
+</html>

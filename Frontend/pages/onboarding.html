@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complete Your Profile | FITMIT</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Frontend/css/style.css">
+  <style>
+    .onboarding-wrap {
+      width: min(680px, 100%);
+      margin: 0 auto;
+    }
+    .progress-track {
+      height: 5px;
+      margin: 22px 0 30px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #2b332c;
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width .2s;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .profile-grid .field { margin: 0; }
+    .profile-grid select,
+    .profile-grid input {
+      width: 100%;
+      height: 49px;
+      padding: 0 13px;
+      border: 1px solid #303831;
+      border-radius: 9px;
+      color: var(--text);
+      background: #171c18;
+      font: inherit;
+      font-size: 12px;
+    }
+    .profile-grid select:focus,
+    .profile-grid input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .profile-grid .full { grid-column: 1 / -1; }
+    .onboarding-header { margin-bottom: 24px; }
+    .onboarding-header h1 {
+      margin: 12px 0;
+      font: 700 clamp(29px, 5vw, 40px)/1.15 "Syne", sans-serif;
+      letter-spacing: -1.5px;
+    }
+    .onboarding-header p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .onboarding-footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    @media(max-width: 500px) {
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-grid .full { grid-column: auto; }
+    }
+    
+
+/* FITMIT — polished onboarding layout */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg, #101410);
+  color: var(--text, #f3f5ef);
+}
+
+.onboarding-wrap {
+  width: min(100% - 40px, 760px);
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.onboarding-wrap > a:first-child {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--accent, #30e8c0);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.onboarding-wrap h1,
+.onboarding-wrap h2,
+.onboarding-wrap h3 {
+  color: var(--text, #f3f5ef);
+  font-family: var(--font-heading, "Syne", sans-serif);
+}
+
+.onboarding-wrap h1 {
+  margin: 12px 0;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.onboarding-wrap p {
+  color: var(--muted, #929a91);
+  line-height: 1.7;
+}
+
+.onboarding-wrap form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+  margin-top: 30px;
+}
+
+/* Each field occupies one grid cell */
+.onboarding-wrap form > div {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Keep the primary goal and action buttons full width */
+.onboarding-wrap form > div:has(select[name="goal"]),
+.onboarding-wrap form > button,
+.onboarding-wrap form > .form-message {
+  grid-column: 1 / -1;
+}
+
+.onboarding-wrap label {
+  display: block;
+  margin-bottom: 9px;
+  color: #dce2d9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.onboarding-wrap input,
+.onboarding-wrap select,
+.onboarding-wrap textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--border, #2b332c);
+  border-radius: 10px;
+  background: var(--surface, #1b211c);
+  color: var(--text, #f3f5ef);
+  font: inherit;
+  font-size: 14px;
+}
+
+.onboarding-wrap input::placeholder {
+  color: #778078;
+}
+
+.onboarding-wrap input:focus,
+.onboarding-wrap select:focus,
+.onboarding-wrap textarea:focus {
+  outline: none;
+  border-color: var(--accent, #30e8c0);
+  box-shadow: 0 0 0 3px #30e8c01a;
+}
+
+.onboarding-wrap button {
+  min-height: 50px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent, #30e8c0);
+  color: #102018;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.onboarding-wrap button:hover {
+  background: var(--accent-hover, #58f5d2);
+}
+
+.progress-track {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--border, #2b332c);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent, #30e8c0);
+}
+
+@media (max-width: 600px) {
+  .onboarding-wrap {
+    width: min(100% - 32px, 480px);
+    padding-top: 24px;
+  }
+
+  .onboarding-wrap form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .onboarding-wrap form > div:has(select[name="goal"]),
+  .onboarding-wrap form > button,
+  .onboarding-wrap form > .form-message {
+    grid-column: 1;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="form-panel">
+    <section class="onboarding-wrap">
+      <a class="brand" href="../index.html">
+        <span class="brand-symbol">F</span>
+        FITMIT<span class="brand-period">.</span>
+      </a>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <header class="onboarding-header">
+        <span class="eyebrow">LET'S PERSONALIZE YOUR EXPERIENCE</span>
+        <h1>First, let's get to know you.</h1>
+        <p>Your answers help us personalize your fitness dashboard and recommendations. You can edit these details later.</p>
+      </header>
+
+      <div id="message" class="form-message" role="alert" hidden></div>
+
+      <form id="profile-form">
+        <div class="profile-grid">
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="13" max="120" required placeholder="Your age">
+          </div>
+
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex" required>
+              <option value="">Select</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="heightCm">Height (cm)</label>
+            <input id="heightCm" name="heightCm" type="number" min="50" max="300" step="0.1" required placeholder="e.g. 183">
+          </div>
+
+          <div class="field">
+            <label for="weightKg">Weight (kg)</label>
+            <input id="weightKg" name="weightKg" type="number" min="10" max="700" step="0.1" required placeholder="e.g. 65">
+          </div>
+
+          <div class="field full">
+            <label for="goal">Primary goal</label>
+            <select id="goal" name="goal" required>
+              <option value="">Choose your goal</option>
+              <option value="lose_weight">Lose weight</option>
+              <option value="maintain">Maintain weight and fitness</option>
+              <option value="gain_muscle">Build muscle</option>
+              <option value="gain_weight">Gain weight</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="experience">Fitness experience</label>
+            <select id="experience" name="experience" required>
+              <option value="">Select</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="environment">Workout location</label>
+            <select id="environment" name="environment" required>
+              <option value="">Select</option>
+              <option value="home">Home</option>
+              <option value="gym">Gym</option>
+              <option value="both">Both</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="workoutMinutes">Workout duration (minutes)</label>
+            <input id="workoutMinutes" name="workoutMinutes" type="number" min="5" max="300" step="5" value="45" required>
+          </div>
+
+          <div class="field">
+            <label for="dietPreference">Diet preference</label>
+            <select id="dietPreference" name="dietPreference" required>
+              <option value="">Select</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="non_vegetarian">Non-vegetarian</option>
+              <option value="vegan">Vegan</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary-button" id="save-button" type="submit">
+          <span id="save-label">Save profile & continue</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <p class="onboarding-footer">Your profile is private to your account. Your fitness recommendations are general guidance, not a medical diagnosis.</p>
+    </section>
+  </main>
+
+  <script src="/Frontend/js/onboarding.js"></script>
+</body>
+</html>

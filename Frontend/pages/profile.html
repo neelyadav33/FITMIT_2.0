@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile & Settings | FITMIT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #101410;
+  --panel: #151a16;
+  --surface: #1b211c;
+  --accent: #30e8c0;
+  --accent-hover: #58f5d2;
+  --text: #f3f5ef;
+  --muted: #929a91;
+  --border: #2b332c;
+  --danger: #ff7777;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top right, #123035 0%, var(--bg) 43%);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, select { font: inherit; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px clamp(18px, 5vw, 64px);
+      border-bottom: 1px solid var(--border);
+      background: rgba(9,14,18,.8);
+    }
+
+    .brand {
+      font: 800 25px "Syne", sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .back-link:hover { border-color: var(--accent); }
+
+    main {
+      width: min(100% - 32px, 900px);
+      margin: 38px auto 60px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font: 800 clamp(29px, 5vw, 42px) "Syne", sans-serif;
+      margin: 10px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 28px;
+    }
+
+    .profile-card {
+      background: rgba(17,25,31,.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(18px, 4vw, 32px);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font: 700 20px "Syne", sans-serif;
+      margin: 0 0 7px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0 0 23px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px;
+    }
+
+    .field { min-width: 0; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label, legend {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 47px;
+      color: var(--text);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(48,232,232,.08);
+    }
+
+    select option { background: #172229; }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .equipment-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 13px;
+      cursor: pointer;
+      margin: 0;
+      min-height: 44px;
+    }
+
+    .equipment-option input {
+      width: 16px;
+      min-height: auto;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .equipment-option:has(input:checked) {
+      border-color: rgba(48,232,232,.6);
+      background: rgba(48,232,232,.07);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .save-button, .reset-button {
+      border-radius: 12px;
+      min-height: 47px;
+      padding: 12px 21px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .save-button {
+      background: var(--accent);
+      color: #071315;
+      border: 0;
+    }
+
+    .save-button:hover { filter: brightness(.92); }
+    .save-button:disabled { opacity: .65; cursor: wait; }
+
+    .reset-button {
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .message {
+      display: none;
+      padding: 13px 15px;
+      margin-top: 18px;
+      border-radius: 11px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .message.success {
+      display: block;
+      color: #a6f5d2;
+      background: rgba(48,220,155,.08);
+      border: 1px solid rgba(48,220,155,.25);
+    }
+
+    .message.error {
+      display: block;
+      color: #ffb2b2;
+      background: rgba(255,100,100,.08);
+      border: 1px solid rgba(255,100,100,.25);
+    }
+
+    .loading {
+      color: var(--muted);
+      text-align: center;
+      padding: 50px 15px;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      main { margin-top: 26px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar { padding: 17px 16px; }
+      .brand { font-size: 22px; }
+      .actions > button { flex: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">FIT<span>MIT</span></div>
+    <a class="back-link" href="dashboard.html">← Dashboard</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">Your account</div>
+    <h1>Profile & Settings</h1>
+    <p class="subtitle">
+      Keep your details up to date. Your saved fitness profile helps FITMIT
+      personalise your dashboard and recommendations.
+    </p>
+
+    <div id="loading" class="profile-card loading">Loading your saved profile…</div>
+
+    <form id="profileForm" hidden>
+      <section class="profile-card">
+        <h2 class="section-heading">Personal information</h2>
+        <p class="section-description">Manage your basic account details.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" minlength="2" maxlength="80" required autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" maxlength="254" required autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="13" max="120" step="1" required>
+          </div>
+
+          <div class="field">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex" required>
+              <option value="">Select</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+              <option value="prefer_not_to_say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="heightCm">Height (cm)</label>
+            <input id="heightCm" name="heightCm" type="number" min="50" max="300" step="0.1" required>
+          </div>
+
+          <div class="field">
+            <label for="weightKg">Weight (kg)</label>
+            <input id="weightKg" name="weightKg" type="number" min="10" max="700" step="0.1" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-card">
+        <h2 class="section-heading">Fitness preferences</h2>
+        <p class="section-description">These settings help shape your workout and diet recommendations.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="goal">Fitness goal</label>
+            <select id="goal" name="goal" required>
+              <option value="lose_weight">Lose weight</option>
+              <option value="maintain">Maintain weight</option>
+              <option value="gain_muscle">Build muscle</option>
+              <option value="gain_weight">Gain weight</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="experience">Experience level</label>
+            <select id="experience" name="experience" required>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="environment">Workout environment</label>
+            <select id="environment" name="environment" required>
+              <option value="home">Home</option>
+              <option value="gym">Gym</option>
+              <option value="both">Home and gym</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="workoutMinutes">Workout duration (minutes)</label>
+            <input id="workoutMinutes" name="workoutMinutes" type="number" min="5" max="300" step="1" required>
+          </div>
+
+          <div class="field full">
+            <label for="dietPreference">Diet preference</label>
+            <select id="dietPreference" name="dietPreference" required>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="non_vegetarian">Non-vegetarian</option>
+              <option value="vegan">Vegan</option>
+            </select>
+          </div>
+
+          <fieldset class="field full">
+            <legend>Available equipment</legend>
+            <div class="equipment-grid" id="equipmentGrid">
+              <label class="equipment-option"><input type="checkbox" value="dumbbells"> Dumbbells</label>
+              <label class="equipment-option"><input type="checkbox" value="resistance_bands"> Resistance bands</label>
+              <label class="equipment-option"><input type="checkbox" value="barbell"> Barbell</label>
+              <label class="equipment-option"><input type="checkbox" value="kettlebell"> Kettlebell</label>
+              <label class="equipment-option"><input type="checkbox" value="bench"> Bench</label>
+              <label class="equipment-option"><input type="checkbox" value="treadmill"> Treadmill</label>
+              <label class="equipment-option"><input type="checkbox" value="yoga_mat"> Yoga mat</label>
+              <label class="equipment-option"><input type="checkbox" value="pull_up_bar"> Pull-up bar</label>
+              <label class="equipment-option"><input type="checkbox" value="none"> No equipment</label>
+            </div>
+            <p class="small-note">Choose all the equipment you have. Select “No equipment” if you train without equipment.</p>
+          </fieldset>
+        </div>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+
+        <div class="actions">
+          <button class="save-button" id="saveButton" type="submit">Save changes</button>
+          <button class="reset-button" id="reloadButton" type="button">Discard changes</button>
+        </div>
+
+        <p class="small-note">
+          Your changes are saved to your FITMIT account. Updating your email here
+          does not verify ownership of the new email address.
+        </p>
+      </section>
+    </form>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:3000/api";
+
+    const form = document.getElementById("profileForm");
+    const loading = document.getElementById("loading");
+    const message = document.getElementById("message");
+    const saveButton = document.getElementById("saveButton");
+    const reloadButton = document.getElementById("reloadButton");
+
+    let loadedUser = null;
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
+    }
+
+    async function apiRequest(path, options = {}) {
+      const response = await fetch(API_BASE + path, {
+        ...options,
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (response.status === 401) {
+        window.location.href = "../index.html";
+        throw new Error("Your session has expired. Please log in again.");
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+      }
+
+      return data;
+    }
+
+    function fillForm(user) {
+      loadedUser = JSON.parse(JSON.stringify(user));
+      const profile = user.profile || {};
+
+      document.getElementById("name").value = user.name || "";
+      document.getElementById("email").value = user.email || "";
+      document.getElementById("age").value = profile.age ?? "";
+      document.getElementById("sex").value = profile.sex || "";
+      document.getElementById("heightCm").value = profile.heightCm ?? "";
+      document.getElementById("weightKg").value = profile.weightKg ?? "";
+      document.getElementById("goal").value = profile.goal || "maintain";
+      document.getElementById("experience").value = profile.experience || "beginner";
+      document.getElementById("environment").value = profile.environment || "home";
+      document.getElementById("workoutMinutes").value = profile.workoutMinutes ?? 30;
+      document.getElementById("dietPreference").value = profile.dietPreference || "vegetarian";
+
+      const equipment = Array.isArray(profile.equipment) ? profile.equipment : [];
+      document.querySelectorAll("#equipmentGrid input[type=checkbox]").forEach(box => {
+        box.checked = equipment.includes(box.value);
+      });
+
+      // Preserve existing equipment values even if they aren't in the standard list.
+      const knownValues = new Set(
+        Array.from(document.querySelectorAll("#equipmentGrid input")).map(box => box.value)
+      );
+      const customValues = equipment.filter(value => !knownValues.has(value));
+
+      customValues.forEach(value => {
+        const label = document.createElement("label");
+        label.className = "equipment-option";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = value;
+        checkbox.checked = true;
+        label.append(checkbox, document.createTextNode(" " + value.replace(/_/g, " ")));
+        document.getElementById("equipmentGrid").appendChild(label);
+      });
+    }
+
+    async function loadProfile() {
+      clearMessage();
+      loading.hidden = false;
+      loading.textContent = "Loading your saved profile…";
+      form.hidden = true;
+
+      try {
+        const data = await apiRequest("/profile");
+        fillForm(data.user);
+        loading.hidden = true;
+        form.hidden = false;
+      } catch (error) {
+        loading.textContent = error.message;
+        loading.className = "profile-card message error";
+      }
+    }
+
+    function collectForm() {
+      const equipment = Array.from(
+        document.querySelectorAll("#equipmentGrid input[type=checkbox]:checked")
+      ).map(box => box.value);
+
+      const data = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        age: Number(document.getElementById("age").value),
+        sex: document.getElementById("sex").value,
+        heightCm: Number(document.getElementById("heightCm").value),
+        weightKg: Number(document.getElementById("weightKg").value),
+        goal: document.getElementById("goal").value,
+        experience: document.getElementById("experience").value,
+        environment: document.getElementById("environment").value,
+        workoutMinutes: Number(document.getElementById("workoutMinutes").value),
+        dietPreference: document.getElementById("dietPreference").value,
+        equipment
+      };
+
+      if (equipment.includes("none") && equipment.length > 1) {
+        throw new Error("Choose “No equipment” by itself, or select your available equipment.");
+      }
+
+      return data;
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      clearMessage();
+
+      if (!form.reportValidity()) return;
+
+      let payload;
+      try {
+        payload = collectForm();
+      } catch (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving…";
+
+      try {
+        const data = await apiRequest("/profile", {
+          method: "PUT",
+          body: JSON.stringify(payload)
+        });
+
+        fillForm(data.user);
+        showMessage(data.message || "Profile saved successfully.", "success");
+      } catch (error) {
+        showMessage(error.message, "error");
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save changes";
+      }
+    });
+
+    reloadButton.addEventListener("click", async () => {
+      if (!confirm("Discard your unsaved changes and reload your saved profile?")) return;
+      await loadProfile();
+    });
+
+    loadProfile();
+  </script>
+
+<nav class="fitmit-mobile-nav" aria-label="Main navigation"><a href="dashboard.html"><span>⌂</span>Home</a><a href="health-overview.html"><span>♡</span>Health</a><a href="food-scan.html"><span>▦</span>Scan Food</a><a href="exercises.html"><span>↗</span>Exercise</a><a href="profile.html"><span>◎</span>Profile</a></nav>
+<style>.fitmit-mobile-nav{display:none}@media(max-width:760px){.fitmit-mobile-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:100;left:0;right:0;bottom:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(13,21,24,.97);backdrop-filter:blur(16px);border-top:1px solid #2b332c}.fitmit-mobile-nav a{display:grid;justify-items:center;gap:4px;color:#929a91;text-decoration:none;font:9px "DM Sans",sans-serif;padding:4px 1px}.fitmit-mobile-nav a span{font-size:19px}.fitmit-mobile-nav a:focus,.fitmit-mobile-nav a:hover{color:#30e8c0}body{padding-bottom:0}}</style>
+</body>
+</html>

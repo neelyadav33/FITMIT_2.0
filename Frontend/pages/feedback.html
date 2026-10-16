@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FITMIT | Feedback</title>
+  <link rel="stylesheet" href="/Frontend/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #101410;
+  --panel: #151a16;
+  --surface: #1b211c;
+  --accent: #30e8c0;
+  --accent-hover: #58f5d2;
+  --text: #f3f5ef;
+  --muted: #929a91;
+  --border: #2b332c;
+  --danger: #ff7777;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .wrap {
+      width: min(100% - 32px, 1050px);
+      margin: auto;
+      padding: 28px 0 60px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .back {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: Syne, sans-serif; }
+
+    .heading { margin: 34px 0 25px; }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      letter-spacing: -1.5px;
+      margin: 12px 0;
+    }
+
+    .heading p, .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(20px, 4vw, 28px);
+      min-width: 0;
+    }
+
+    .rating-number {
+      font-family: Syne, sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      margin: 12px 0 5px;
+    }
+
+    .stars-display {
+      color: #ffc857;
+      letter-spacing: 3px;
+      font-size: 23px;
+    }
+
+    .small { color: var(--muted); font-size: 11px; }
+
+    .form-panel { margin-bottom: 20px; }
+
+    .panel h2 {
+      font-size: 20px;
+      margin: 0 0 9px;
+    }
+
+    .field { margin-top: 19px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #0c1417;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    .star-button {
+      border: 0;
+      background: transparent;
+      color: #566467;
+      font-size: 35px;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+
+    .star-button.selected,
+    .star-button:hover { color: #ffc857; }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      background: var(--accent);
+      color: #071719;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn:disabled { opacity: .5; cursor: wait; }
+
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .comments-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .comments-list { display: grid; gap: 12px; }
+
+    .comment {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 19px;
+    }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .comment-name {
+      font-size: 13px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .comment-stars {
+      color: #ffc857;
+      letter-spacing: 1px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .comment-date {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .comment-text {
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      margin: 15px 0 0;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 30px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .notice {
+      background: rgba(48,232,232,.06);
+      border: 1px solid rgba(48,232,232,.14);
+      color: var(--muted);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 11px;
+      line-height: 1.8;
+      margin-top: 18px;
+    }
+
+    footer {
+      color: var(--muted);
+      text-align: center;
+      font-size: 11px;
+      padding-top: 30px;
+    }
+
+    @media (max-width: 650px) {
+      .summary { grid-template-columns: 1fr; }
+      .comments-header { align-items: flex-start; flex-direction: column; }
+      .comment-top { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <a class="back" href="/Frontend/pages/dashboard.html">← Back to FITMIT dashboard</a>
+
+    <header class="heading">
+      <div class="eyebrow">Your voice helps us improve</div>
+      <h1>Feedback & <span style="color:var(--accent)">ratings.</span></h1>
+      <p>Share your experience with FITMIT and learn from feedback shared by the community.</p>
+    </header>
+
+    <section class="summary">
+      <article class="panel">
+        <div class="eyebrow">Community rating</div>
+        <div class="rating-number" id="averageRating">—</div>
+        <div class="stars-display" id="averageStars" aria-label="Average rating">☆☆☆☆☆</div>
+        <p class="small" id="ratingCount">Loading community rating...</p>
+      </article>
+
+      <article class="panel">
+        <div class="eyebrow">Community feedback</div>
+        <div class="rating-number" id="commentCount">—</div>
+        <p class="muted">Published comments from people using FITMIT.</p>
+        <p class="small">Be respectful. Please don't include private or sensitive information.</p>
+      </article>
+    </section>
+
+    <section class="panel form-panel">
+      <h2>Share your experience</h2>
+      <p class="muted">Sign in to submit a rating and comment.</p>
+
+      <form id="feedbackForm">
+        <div class="field">
+          <label>Your star rating</label>
+          <div class="star-picker" id="starPicker" role="group" aria-label="Choose a rating from one to five">
+            <button type="button" class="star-button" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" class="star-button" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-button" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-button" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-button" data-rating="5" aria-label="5 stars">★</button>
+          </div>
+          <div class="small" id="selectedRating">Select a rating</div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Your comment</label>
+          <textarea id="comment" maxlength="1000" required
+            placeholder="What did you like? What could we improve?"></textarea>
+          <div class="small" id="characterCount">0 / 1000 characters</div>
+        </div>
+
+        <div class="field">
+          <button class="btn" id="submitButton" type="submit">Submit feedback ↗</button>
+          <p class="status" id="formStatus" role="status"></p>
+        </div>
+      </form>
+
+      <div class="notice">
+        Your published comment and display name can be seen by other users.
+        Individual submitted ratings must remain private and accessible only
+        through the protected admin interface. The backend must enforce this
+        rule; hiding information in the browser is not sufficient.
+      </div>
+    </section>
+
+    <section>
+      <div class="comments-header">
+        <div>
+          <h2>Community comments</h2>
+          <p class="muted">See what other users are saying.</p>
+        </div>
+        <button class="btn" id="refreshButton" type="button">Refresh comments ↻</button>
+      </div>
+
+      <div class="comments-list" id="commentsList">
+        <div class="empty">Loading comments...</div>
+      </div>
+      <p class="status" id="listStatus" role="status"></p>
+    </section>
+
+    <footer>FITMIT · Made with love ♥</footer>
+  </main>
+
+  <script>
+    (() => {
+      const API_BASE = "http://localhost:3000/api";
+      const LOGIN_URL = "/Frontend/index.html";
+
+      const $ = (id) => document.getElementById(id);
+      let selectedRating = 0;
+      let loggedIn = false;
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[char]);
+      }
+
+      function setRating(value) {
+        selectedRating = value;
+
+        document.querySelectorAll(".star-button").forEach(button => {
+          const selected = Number(button.dataset.rating) <= value;
+          button.classList.toggle("selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+
+        $("selectedRating").textContent = value
+          ? `${value} out of 5 stars`
+          : "Select a rating";
+      }
+
+      async function apiRequest(path, options = {}) {
+        const response = await fetch(`${API_BASE}${path}`, {
+          credentials: "include",
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+          }
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          const error = new Error(data.message || `Request failed (${response.status})`);
+          error.status = response.status;
+          throw error;
+        }
+
+        return data;
+      }
+
+      async function checkLogin() {
+        try {
+          const result = await apiRequest("/auth/me", {
+            method: "GET",
+            headers: {}
+          });
+          loggedIn = Boolean(result.user || result._id || result.email);
+        } catch (error) {
+          loggedIn = false;
+        }
+
+        $("submitButton").disabled = !loggedIn;
+
+        if (!loggedIn) {
+          $("formStatus").textContent =
+            "Please log in before submitting feedback.";
+        } else {
+          $("formStatus").textContent =
+            "You're signed in. You can submit your feedback.";
+        }
+      }
+
+      function renderSummary(data) {
+        const rating = Number(data.averageRating);
+        const count = Number(data.ratingCount ?? data.totalRatings ?? 0);
+        const comments = Number(data.commentCount ?? data.totalComments ?? 0);
+
+        $("averageRating").textContent =
+          Number.isFinite(rating) && count > 0 ? rating.toFixed(1) : "—";
+
+        $("averageStars").textContent =
+          count > 0 && Number.isFinite(rating)
+            ? "★".repeat(Math.max(0, Math.min(5, Math.round(rating)))) +
+              "☆".repeat(5 - Math.max(0, Math.min(5, Math.round(rating))))
+            : "☆☆☆☆☆";
+
+        $("ratingCount").textContent =
+          `${count} ${count === 1 ? "rating" : "ratings"} from the community`;
+
+        $("commentCount").textContent = String(comments);
+      }
+
+      function renderComments(comments) {
+        const list = $("commentsList");
+
+        if (!Array.isArray(comments) || comments.length === 0) {
+          list.innerHTML =
+            '<div class="empty">No published comments yet. Be the first to share your experience.</div>';
+          return;
+        }
+
+        list.innerHTML = comments.map(item => {
+          const name = escapeHTML(item.displayName || item.name || "FITMIT user");
+          const comment = escapeHTML(item.comment || item.text || "");
+          const rating = Math.max(0, Math.min(5, Number(item.publicRating || item.ratingForDisplay || 0)));
+          const date = item.createdAt ? new Date(item.createdAt) : null;
+          const dateLabel = date && !Number.isNaN(date.getTime())
+            ? date.toLocaleDateString()
+            : "";
+
+          return `
+            <article class="comment">
+              <div class="comment-top">
+                <div>
+                  <div class="comment-name">${name}</div>
+                  <div class="comment-date">${escapeHTML(dateLabel)}</div>
+                </div>
+                <div class="comment-stars" aria-label="${rating} out of 5 stars">
+                  ${"★".repeat(rating)}${"☆".repeat(5 - rating)}
+                </div>
+              </div>
+              <p class="comment-text">${comment}</p>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function loadFeedback() {
+        $("listStatus").textContent = "Loading community feedback...";
+
+        try {
+          // These public endpoints must return only public fields.
+          const [summary, comments] = await Promise.all([
+            apiRequest("/feedback/summary", { method: "GET", headers: {} }),
+            apiRequest("/feedback", { method: "GET", headers: {} })
+          ]);
+
+          renderSummary(summary);
+          renderComments(comments.comments || comments.feedback || comments);
+          $("listStatus").textContent = "";
+        } catch (error) {
+          console.error("Feedback loading error:", error);
+
+          $("listStatus").textContent =
+            "The feedback API is not connected yet. We'll connect it to MongoDB next.";
+
+          $("commentsList").innerHTML =
+            '<div class="empty">Community feedback will appear here once the backend feedback routes are connected.</div>';
+
+          $("averageRating").textContent = "—";
+          $("averageStars").textContent = "☆☆☆☆☆";
+          $("ratingCount").textContent = "Community ratings will appear here.";
+          $("commentCount").textContent = "—";
+        }
+      }
+
+      document.querySelectorAll(".star-button").forEach(button => {
+        button.addEventListener("click", () => {
+          setRating(Number(button.dataset.rating));
+        });
+      });
+
+      $("comment").addEventListener("input", () => {
+        $("characterCount").textContent =
+          `${$("comment").value.length} / 1000 characters`;
+      });
+
+      $("feedbackForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!loggedIn) {
+          $("formStatus").textContent = "Please log in before submitting feedback.";
+          return;
+        }
+
+        const comment = $("comment").value.trim();
+
+        if (!selectedRating) {
+          $("formStatus").textContent = "Please select a star rating.";
+          return;
+        }
+
+        if (!comment) {
+          $("formStatus").textContent = "Please write a comment.";
+          return;
+        }
+
+        const button = $("submitButton");
+        button.disabled = true;
+        button.textContent = "Submitting...";
+        $("formStatus").textContent = "";
+
+        try {
+          await apiRequest("/feedback", {
+            method: "POST",
+            body: JSON.stringify({ rating: selectedRating, comment })
+          });
+
+          $("comment").value = "";
+          $("characterCount").textContent = "0 / 1000 characters";
+          setRating(0);
+          $("formStatus").textContent = "Feedback submitted successfully.";
+          await loadFeedback();
+        } catch (error) {
+          if (error.status === 401 || error.status === 403) {
+            $("formStatus").textContent =
+              "Your session has expired. Please log in again.";
+          } else {
+            $("formStatus").textContent =
+              error.message || "Feedback submission failed.";
+          }
+        } finally {
+          button.disabled = !loggedIn;
+          button.textContent = "Submit feedback ↗";
+        }
+      });
+
+      $("refreshButton").addEventListener("click", loadFeedback);
+
+      checkLogin();
+      loadFeedback();
+    })();
+  </script>
+</body>
+</html>
