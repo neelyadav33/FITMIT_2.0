@@ -31,6 +31,6 @@ RUN
 5. Start Frontend with VS Code Live Server, using the existing project URL/port (usually http://localhost:5500).
 6. Open Frontend/pages/health-shop.html to test Fit Mart.
 
-The frontend API base uses http://localhost:3000/api to match the existing FITMIT frontend. Ensure backend/.env sets PORT=3000 for local development, or change the frontend API base URLs consistently if you use another port.
+The frontend API base uses  to match the existing FITMIT frontend. Ensure backend/.env sets PORT=3000 for local development, or change the frontend API base URLs consistently if you use another port.
 
 Mobile bottom navigation uses exactly five shortcuts: Home, Health, Scan Food, Exercise, Profile. Other features including Fit Mart and About remain accessible through the dashboard's desktop sidebar and dashboard feature cards.
