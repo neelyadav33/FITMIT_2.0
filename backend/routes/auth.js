@@ -26,12 +26,12 @@ function setSession(res, user) {
   );
 
   res.cookie("fitmit_token", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: "/"
-  });
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+  path: "/"
+});
 }
 
 router.post("/register", async (req, res) => {
@@ -143,12 +143,12 @@ router.get("/me", requireAuth, async (req, res) => {
 router.post("/logout", (req, res) => {
   res.clearCookie("fitmit_token", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
     path: "/"
   });
 
-  return res.json({ message: "Signed out successfully." });
+  res.json({ message: "Logged out successfully" });
 });
 
 module.exports = router;
