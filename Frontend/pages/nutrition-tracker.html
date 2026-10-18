@@ -538,7 +538,7 @@ button, input, select {
 
 
 async function addFood(foodId) {
-  const food = foods.find((item) => item.id === foodId);
+  const food = FOODS.find((item) => item.id === foodId);
 
   if (!food) {
     showMessage("Food item not found.", "error");
