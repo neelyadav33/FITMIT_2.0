@@ -165,43 +165,73 @@
     }
   }
 
-  function renderScore(nutrition) {
-    const result = calculateFitmitScore(nutrition);
-    const starsEl = $("starRating");
-    const badge = $("scoreBadge");
-    badge.className = "score-badge";
-    if (result.score === null) {
-      $("scoreValue").textContent = "—";
-      starsEl.textContent = "☆☆☆☆☆";
-      badge.textContent = "Insufficient data";
-      badge.classList.add("moderate");
-      setText("scoreSummary", result.reason, "");
-      starsEl.setAttribute("aria-label", "Score unavailable");
-      return;
-    }
-    const rating = ratingFor(result.score);
-    $("scoreValue").textContent = String(result.score);
-    starsEl.replaceChildren();
-    for (let i = 1; i <= 5; i++) {
-      const star = document.createElement("span");
-      star.textContent = "★";
-      if (i <= rating.stars) star.className = "filled";
-      starsEl.append(star);
-    }
-    starsEl.setAttribute("aria-label", `${rating.stars} out of 5 stars`);
-    badge.textContent = rating.title;
-    if (rating.className) badge.classList.add(rating.className);
-    const summary = result.score >= 85
-      ? "A strong overall balance based on the available nutrition values."
-      : result.score >= 70
-        ? "A good overall score. Check the nutrition details to see what suits your needs."
-        : result.score >= 55
-          ? "A middle-range score. Compare sugar, salt and saturated fat with alternatives."
-          : result.score >= 40
-            ? "Consider checking portion size and comparing similar products."
-            : "This product scores lower on the available nutrition values; consider alternatives for frequent use.";
-    setText("scoreSummary", summary, "");
+function renderScore(product) {
+  const grade = firstText(
+    product.nutriscore_grade,
+    product.nutrition_grade_fr
+  ).toUpperCase();
+
+  const ratingByGrade = {
+    A: { stars: 5, title: "Excellent", className: "" },
+    B: { stars: 4, title: "Good", className: "" },
+    C: { stars: 3, title: "Moderate", className: "moderate" },
+    D: { stars: 2, title: "Poor", className: "moderate" },
+    E: { stars: 1, title: "Very poor", className: "low" }
+  };
+
+  const starsEl = $("starRating");
+  const badge = $("scoreBadge");
+  const scoreValue = $("scoreValue");
+  const gradeLabel = $("scoreGradeLabel");
+
+  badge.className = "score-badge";
+  starsEl.replaceChildren();
+
+  if (!ratingByGrade[grade]) {
+    scoreValue.textContent = "—";
+    gradeLabel.textContent = "Grade unavailable";
+    starsEl.textContent = "☆☆☆☆☆";
+    starsEl.setAttribute("aria-label", "Product grade unavailable");
+    badge.textContent = "No grade available";
+    badge.classList.add("moderate");
+    setText(
+      "scoreSummary",
+      "This product has no recognised A–E grade in its available product record. Check its package label."
+    );
+    return;
   }
+
+  const rating = ratingByGrade[grade];
+
+  for (let i = 1; i <= 5; i++) {
+    const star = document.createElement("span");
+    star.textContent = i <= rating.stars ? "★" : "☆";
+
+    if (i <= rating.stars) {
+      star.className = "filled";
+    }
+
+    starsEl.append(star);
+  }
+
+  scoreValue.textContent = "";
+  gradeLabel.textContent = `Grade ${grade}`;
+  starsEl.setAttribute(
+    "aria-label",
+    `Grade ${grade}, ${rating.stars} out of 5 stars`
+  );
+
+  badge.textContent = rating.title;
+
+  if (rating.className) {
+    badge.classList.add(rating.className);
+  }
+
+  setText(
+    "scoreSummary",
+    `FITMIT displays ${rating.stars} out of 5 stars based on the product's available grade (${grade}).`
+  );
+}
 
   function renderProduct(product, barcode) {
     const name = firstText(product.product_name, product.product_name_en, product.generic_name, "Unnamed product");
@@ -232,7 +262,7 @@
     }
 
     renderNutrition(nutrition);
-    renderScore(nutrition);
+    renderScore(product);
 
     const ingredients = firstText(product.ingredients_text, product.ingredients_text_en, cleanList(product.ingredients));
     const allergens = firstText(product.allergens, cleanList(product.allergens_tags), cleanList(product.allergens_hierarchy));
@@ -279,7 +309,7 @@
         "brand_owner", "quantity", "product_quantity", "categories", "categories_tags",
         "categories_hierarchy", "main_category", "image_front_url", "image_url", "image_small_url",
         "ingredients_text", "ingredients_text_en", "ingredients", "allergens", "allergens_tags",
-        "allergens_hierarchy", "packaging", "countries", "nutriments"
+        "allergens_hierarchy", "packaging", "countries", "nutriments" "nutriscore_grade", "nutrition_grade_fr"
       ].join(",");
       const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=${encodeURIComponent(fields)}`;
       const response = await fetch(url, { headers: { "Accept": "application/json" } });
