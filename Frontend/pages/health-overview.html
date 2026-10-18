@@ -6,19 +6,33 @@
   <title>Health Overview | FITMIT</title>
 
 <style>
-  :root {
-    --bg: #101410;
+  
+:root {
+  --bg: #101410;
   --panel: #151a16;
   --surface: #1b211c;
+
   --accent: #30e8c0;
   --accent-hover: #58f5d2;
+
   --text: #f3f5ef;
+  --ink: #f3f5ef;
   --muted: #929a91;
+
+  --cyan: #30e8c0;
   --border: #2b332c;
+  --line: #2b332c;
+
+  --card: #151a16;
+  --card-hover: #1b211c;
+  --radius: 20px;
+
   --danger: #ff7777;
+
   --font-heading: "Syne", sans-serif;
   --font-body: "DM Sans", sans-serif;
-  }
+}
+
 
   * {
     box-sizing: border-box;
@@ -29,12 +43,18 @@
     scroll-behavior: smooth;
   }
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-  }
+  
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), "Segoe UI", Arial, sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
 
   button,
   input,
@@ -471,6 +491,73 @@
       transition: none !important;
     }
   }
+  
+/* FITMIT Health Overview refinements */
+
+.brand {
+  color: var(--text);
+}
+
+.brand span,
+.eyebrow {
+  color: var(--accent);
+}
+
+.pill {
+  border-color: var(--border);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.pill:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.card {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card:hover {
+  background: var(--card-hover);
+  border-color: rgba(48, 232, 192, 0.4);
+}
+
+.section-title {
+  color: var(--text);
+}
+
+.detail-row {
+  border-bottom-color: var(--border);
+}
+
+.metric {
+  color: var(--text);
+}
+
+.status {
+  border-color: var(--border);
+}
+
+.insight {
+  border-color: rgba(48, 232, 192, 0.2);
+  border-left-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-bottom: 100px;
+  }
+
+  .card {
+    box-shadow: none;
+  }
+
+  .fitmit-mobile-nav a {
+    transition: color 0.2s ease;
+  }
+}
+
 </style>
 
 </head>
