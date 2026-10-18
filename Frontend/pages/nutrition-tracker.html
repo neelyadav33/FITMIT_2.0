@@ -658,10 +658,13 @@ async function addFood(foodId) {
     });
 
     
+
 $("foodList").addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add]");
 
   if (addButton) {
+    event.preventDefault();
+    event.stopPropagation();
     addFood(addButton.dataset.add);
     return;
   }
@@ -672,6 +675,18 @@ $("foodList").addEventListener("click", (event) => {
     addFood(card.dataset.foodCard);
   }
 });
+
+$("foodList").addEventListener("keydown", (event) => {
+  const card = event.target.closest("[data-food-card]");
+
+  if (!card || event.target.closest("button")) return;
+
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    addFood(card.dataset.foodCard);
+  }
+});
+
 
 $("foodList").addEventListener("keydown", (event) => {
   const card = event.target.closest("[data-food-card]");
