@@ -132,6 +132,7 @@ router.post("/", async (req, res) => {
       foodId,
       name,
       serving,
+      meal,
       quantity,
       calories,
       protein,
