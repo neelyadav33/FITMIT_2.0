@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const API = "http://localhost:3000/api";
+  const API_BASE = "/api";
   const products = [
     {id:"whey-protein",name:"Whey Protein",category:"PROTEIN",price:1899,tag:"Training essential",desc:"A convenient protein supplement for your post-workout routine.",image:"../assets/products/whey-protein.png"},
     {id:"peanut-butter",name:"Peanut Butter",category:"EVERYDAY FUEL",price:349,tag:"Pantry pick",desc:"A versatile spread for toast, oats and homemade shakes.",image:"../assets/products/peanut-butter.png"},

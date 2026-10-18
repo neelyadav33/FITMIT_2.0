@@ -1,5 +1,5 @@
 
-const API_URL = "https://fitmit-backend.onrender.com/api";
+const API_URL = "/api";
 
 const form = document.getElementById("auth-form");
 const nameField = document.getElementById("name-field");

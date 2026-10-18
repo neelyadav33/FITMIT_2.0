@@ -1,5 +1,5 @@
 
-const API_BASE = "https://fitmit-backend.onrender.com/api";
+const API_BASE = "/api";
 
 const form = document.getElementById("profile-form");
 const message = document.getElementById("message");

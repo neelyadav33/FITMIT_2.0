@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const API = "http://localhost:3000/api";
+  const API_BASE = "/api";
   const HISTORY_KEY = "fitmitWorkoutHistory";
   const PROFILE_KEYS = ["fitmitHealthProfile", "fitmitProfile", "fitmitUserProfile"];
 
