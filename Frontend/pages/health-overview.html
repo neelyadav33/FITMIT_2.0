@@ -684,7 +684,7 @@
       content.innerHTML = '<div class="status">Loading your saved health profile…</div>';
 
       try {
-        const response = await fetch(`${API}/profile`, {
+        const response = await fetch(`${API_BASE}/profile`, {
           method: "GET",
           credentials: "include",
           headers: { "Accept": "application/json" }
