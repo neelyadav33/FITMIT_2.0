@@ -2,6 +2,7 @@
 const mongoose = require("mongoose");
 
 const nutritionEntrySchema = new mongoose.Schema(
+
   {
     foodId: {
       type: String,
@@ -22,6 +23,15 @@ const nutritionEntrySchema = new mongoose.Schema(
       trim: true,
       maxlength: 60,
     },
+
+    
+    meal: {
+      type: String,
+      enum: ["Breakfast", "Lunch", "Dinner", "Snack"],
+      default: "Snack",
+      required: true,
+    },
+
 
     quantity: {
       type: Number,

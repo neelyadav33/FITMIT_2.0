@@ -7,29 +7,54 @@
   <meta name="theme-color" content="#101719">
   <title>Nutrition Tracker | FITMIT</title>
   <style>
-    :root {
-       --bg: #101410;
+
+:root {
+  --bg: #101410;
   --panel: #151a16;
   --surface: #1b211c;
+  --card: #151a16;
+  --card-hover: #222a23;
+
   --accent: #30e8c0;
   --accent-hover: #58f5d2;
+  --cyan: #30e8c0;
+
   --text: #f3f5ef;
+  --ink: #f3f5ef;
   --muted: #929a91;
+
   --border: #2b332c;
+  --line: #2b332c;
   --danger: #ff7777;
+  --red: #ff7777;
+  --green: #75e6ad;
+
+  --radius: 16px;
+
   --font-heading: "Syne", sans-serif;
   --font-body: "DM Sans", sans-serif;
-      
-    }
+}
+
 
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      min-height: 100vh;
-    }
+    
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  padding-bottom: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+button, input, select {
+  font: inherit;
+}
+
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     button:disabled { opacity: .5; cursor: not-allowed; }
@@ -178,6 +203,20 @@
       .add-btn { padding: 9px 10px; }
       .entry-right { gap: 6px; }
     }
+    .food {
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.food:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.food:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
   </style>
 </head>
 <body>
@@ -393,7 +432,12 @@
       }
 
       $("foodList").innerHTML = foods.map((food) => `
-        <article class="food">
+        <article
+  class="food"
+  data-food-card="${safeText(food.id)}"
+  tabindex="0"
+  aria-label="Add ${safeText(food.name)}"
+>
           <div class="food-icon" aria-hidden="true">${food.icon}</div>
           <div>
             <h4>${safeText(food.name)}</h4>
@@ -492,64 +536,95 @@
       }
     }
 
-    async function addFood(foodId) {
-      const food = FOODS.find((item) => item.id === foodId);
-      if (!food) return;
 
-      const quantityInput = prompt(`How many servings of ${food.name} did you eat?\nServing: ${food.serving}`, "1");
-      if (quantityInput === null) return;
+async function addFood(foodId) {
+  const food = foods.find((item) => item.id === foodId);
 
-      const quantity = Number(quantityInput);
-      if (!Number.isFinite(quantity) || quantity < 0.25 || quantity > 100) {
-        showMessage("Enter a quantity between 0.25 and 100 servings.", "error");
-        return;
-      }
+  if (!food) {
+    showMessage("Food item not found.", "error");
+    return;
+  }
 
-      const meals = ["Breakfast", "Lunch", "Dinner", "Snack"];
-      const mealAnswer = prompt(`Choose meal: ${meals.join(", ")}`, "Snack");
-      if (mealAnswer === null) return;
+  const quantityInput = prompt(
+    `How many servings of ${food.name} do you want to add?`,
+    "1"
+  );
 
-      const meal = meals.find((item) => item.toLowerCase() === mealAnswer.trim().toLowerCase());
-      if (!meal) {
-        showMessage("Please enter Breakfast, Lunch, Dinner, or Snack.", "error");
-        return;
-      }
+  if (quantityInput === null) return;
 
-      showMessage(`Adding ${food.name}…`);
+  const quantity = Number(quantityInput);
 
-      try {
-        const data = await apiRequest("/nutrition", {
-          method: "POST",
-          body: JSON.stringify({
-            dateKey: state.date,
-            foodId: food.id,
-            name: food.name,
-            serving: food.serving,
-            quantity,
-            calories: food.calories,
-            protein: food.protein,
-            carbs: food.carbs,
-            fat: food.fat,
-            fibre: food.fibre
-          })
-        });
+  if (
+    !Number.isFinite(quantity) ||
+    quantity < 0.25 ||
+    quantity > 100
+  ) {
+    showMessage(
+      "Enter a quantity between 0.25 and 100 servings.",
+      "error"
+    );
+    return;
+  }
 
-        state.entries = (data.log.entries || []).map((entry) => ({
-          ...entry,
-          meal: entry.meal || (entry.foodId === food.id ? meal : "Snack")
-        }));
+  const meals = ["Breakfast", "Lunch", "Dinner", "Snack"];
 
-        // Meal label is displayed locally for this page version.
-        // It is not yet persisted by the current backend model.
-        const added = state.entries[state.entries.length - 1];
-        if (added && added.foodId === food.id) added.meal = meal;
+  const mealAnswer = prompt(
+    `Choose a meal:\n${meals.join(", ")}`,
+    "Snack"
+  );
 
-        renderEntries();
-        showMessage(`${food.name} added successfully.`, "success");
-      } catch (error) {
-        if (error.message !== "Not authenticated") showMessage(error.message, "error");
-      }
+  if (mealAnswer === null) return;
+
+  const meal = meals.find(
+    (item) => item.toLowerCase() === mealAnswer.trim().toLowerCase()
+  );
+
+  if (!meal) {
+    showMessage(
+      "Enter Breakfast, Lunch, Dinner, or Snack.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    const data = await apiRequest("/nutrition", {
+      method: "POST",
+      body: JSON.stringify({
+        dateKey: state.date,
+        foodId: food.id,
+        name: food.name,
+        serving: food.serving,
+        meal,
+        quantity,
+        calories: food.calories,
+        protein: food.protein,
+        carbs: food.carbs,
+        fat: food.fat,
+        fibre: food.fibre
+      })
+    });
+
+    state.entries = (data.log.entries || []).map((entry) => ({
+      ...entry,
+      meal: entry.meal || "Snack"
+    }));
+
+    renderEntries();
+
+    if (typeof renderStats === "function") {
+      renderStats();
     }
+
+    showMessage(`${food.name} added to ${meal}.`, "success");
+  } catch (error) {
+    showMessage(
+      error.message || "Unable to add this food.",
+      "error"
+    );
+  }
+}
+
 
     async function removeFood(entryId) {
       if (!entryId) return;
@@ -582,10 +657,33 @@
       renderFoods();
     });
 
-    $("foodList").addEventListener("click", (event) => {
-      const button = event.target.closest("[data-add]");
-      if (button) addFood(button.dataset.add);
-    });
+    
+$("foodList").addEventListener("click", (event) => {
+  const addButton = event.target.closest("[data-add]");
+
+  if (addButton) {
+    addFood(addButton.dataset.add);
+    return;
+  }
+
+  const card = event.target.closest("[data-food-card]");
+
+  if (card) {
+    addFood(card.dataset.foodCard);
+  }
+});
+
+$("foodList").addEventListener("keydown", (event) => {
+  const card = event.target.closest("[data-food-card]");
+
+  if (!card || event.target.closest("button")) return;
+
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    addFood(card.dataset.foodCard);
+  }
+});
+
 
     $("entryList").addEventListener("click", (event) => {
       const button = event.target.closest("[data-remove]");

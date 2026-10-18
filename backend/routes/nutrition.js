@@ -59,12 +59,14 @@ function calculateTotals(entries = []) {
   return totals;
 }
 
+
 function serializeLog(log) {
   const entries = log.entries.map((entry) => ({
     id: entry._id.toString(),
     foodId: entry.foodId,
     name: entry.name,
     serving: entry.serving,
+    meal: entry.meal || "Snack",
     quantity: entry.quantity,
     calories: entry.calories,
     protein: entry.protein,
@@ -80,6 +82,7 @@ function serializeLog(log) {
     totals: calculateTotals(entries),
   };
 }
+
 
 // GET /api/nutrition?date=YYYY-MM-DD
 router.get("/", async (req, res) => {
@@ -136,6 +139,15 @@ router.post("/", async (req, res) => {
       fat,
       fibre,
     } = req.body;
+
+    const meals = ["Breakfast", "Lunch", "Dinner", "Snack"];
+const selectedMeal = meal || "Snack";
+
+if (!meals.includes(selectedMeal)) {
+  return res.status(400).json({
+    message: "Please select a valid meal.",
+  });
+}
 
     if (
       typeof foodId !== "string" ||
@@ -206,6 +218,7 @@ router.post("/", async (req, res) => {
       foodId: foodId.trim(),
       name: name.trim(),
       serving: serving.trim(),
+      meal: selectedMeal,
       quantity,
       calories: roundNutrition(calories * quantity),
       protein: roundNutrition(protein * quantity),
